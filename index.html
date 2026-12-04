@@ -111,7 +111,9 @@ footer{text-align:center;margin-top:10px}
 .board{display:inline-block;background:#d9a05b;color:#4a2b0c;font-weight:800;font-size:22px;padding:8px 30px;border-radius:14px;box-shadow:0 5px 0 #a86f2f;border:3px solid #f0c58a}
 .status{font-size:14px;color:var(--mute);margin-top:14px;min-height:1.5em}
 .grass{height:70px;background:radial-gradient(ellipse at 20% 100%,#8fd16a 40%,transparent 41%),radial-gradient(ellipse at 70% 100%,#a8dc6a 45%,transparent 46%),#bfe88a;margin-top:-30px}
-.pinbox{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:#1f2c6680}
+.pinbox{position:fixed;inset:0;z-index:20;}
+#pinbox{z-index:21}
+.pinbox{display:grid;place-items:center;padding:16px;background:#1f2c6680}
 .pinbox[hidden]{display:none}
 .pincard{background:#fff;border-radius:26px;padding:24px;width:min(380px,100%);box-shadow:0 8px 0 #e3ecf7,0 24px 60px #1f2c6655;text-align:center}
 .pincard h2{margin-bottom:4px}.pincard p{margin:0 0 14px;color:var(--mute);font-size:15px}
@@ -121,6 +123,25 @@ footer{text-align:center;margin-top:10px}
 .pinrow{display:flex;gap:10px}.pinrow button{flex:1;min-height:48px;border:0;border-radius:16px;font-weight:800}
 .pinok{background:#6c5bb5;color:#fff;box-shadow:0 4px 0 #4b3e8c}.pinno{background:#eef2f8}
 .lockbtn{border:0;background:none;color:var(--mute);text-decoration:underline;font-size:14px;min-height:44px;padding:0 10px}
+.kidsbar{display:flex;justify-content:flex-end;margin:-8px 0 10px}
+.editbtn{min-height:44px;border:0;border-radius:14px;background:#fff;font-weight:800;padding:0 16px;box-shadow:0 4px 0 var(--line);color:#6c5bb5}
+.ecard{background:#fff;border-radius:26px;padding:20px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 8px 0 #e3ecf7,0 24px 60px #1f2c6655}
+.ecard h2{margin:0 0 4px}.ecard>p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.erow{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:14px 0;border-top:2px dashed #eef2f8}
+.eava{width:72px;height:72px;border-radius:50%;object-fit:cover;border:4px solid var(--l);background:#fff}
+.erow input[type=text]{width:100%;font:700 18px "Baloo 2",system-ui;padding:8px 12px;border:2px solid #d5e1f0;border-radius:12px;color:var(--ink)}
+.seg{display:flex;gap:6px;margin:8px 0}.seg button,.ebtn{min-height:40px;padding:0 14px;border-radius:12px;border:2px solid #d5e1f0;background:#fff;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.pics{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pic{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid transparent;background:none;overflow:hidden}
+.pic img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover}
+.pic[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 2px #fff inset}
+.upl{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;border:2px dashed var(--c);color:var(--c);font-weight:700;font-size:14px;cursor:pointer}
+.upl input{position:absolute;width:1px;height:1px;opacity:0}
+.upl:focus-within{outline:3px solid #6c5bb5;outline-offset:2px}
+.rm{margin-top:8px;color:#c23a64;border-color:#f6c9d8}
+.eadd{width:100%;margin:6px 0 4px;border-style:dashed;color:#6c5bb5;min-height:48px}
+.enote{font-size:13px;color:var(--mute);margin:8px 0 0}
 .confetti{position:fixed;top:-12px;width:10px;height:14px;border-radius:3px;pointer-events:none;z-index:9;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translate(var(--x),105vh) rotate(720deg);opacity:.6}}
 @media(max-width:720px){.grid2{grid-template-columns:minmax(0,1fr)}.kids{grid-template-columns:minmax(0,1fr)}}
@@ -152,6 +173,7 @@ footer{text-align:center;margin-top:10px}
   <button class="nav" id="now">Minggu ini</button>
 </div>
 
+<div class="kidsbar"><button class="editbtn" id="editbtn">✎ Ubah anak &amp; gambar</button></div>
 <div class="kids" id="kids"></div>
 
 <section class="card">
@@ -194,10 +216,21 @@ footer{text-align:center;margin-top:10px}
 </footer>
 </div>
 <div class="grass" aria-hidden="true"></div>
+<div class="pinbox" id="editbox" hidden>
+  <form class="ecard" id="editform" role="dialog" aria-modal="true" aria-labelledby="edittitle">
+    <h2 id="edittitle">Anak &amp; gambar</h2>
+    <p>Tukar nama, pilih gambar kartun atau muat naik foto. Perubahan dikongsi ke semua peranti.</p>
+    <div id="erows"></div>
+    <button type="button" class="ebtn eadd" id="eadd">+ Tambah anak</button>
+    <div class="pinerr" id="editerr" role="alert"></div>
+    <div class="pinrow"><button type="button" class="pinno" id="editno">Batal</button><button type="submit" class="pinok" id="editok">Simpan</button></div>
+    <p class="enote">Foto dikecilkan dan sesiapa yang ada pautan halaman ini boleh melihatnya.</p>
+  </form>
+</div>
 <div class="pinbox" id="pinbox" hidden>
   <form class="pincard" id="pinform" role="dialog" aria-modal="true" aria-labelledby="pintitle">
     <h2 id="pintitle">PIN keluarga</h2>
-    <p>Masukkan PIN untuk menanda. Peranti ini akan ingat PIN anda.</p>
+    <p>Masukkan PIN untuk menanda atau mengubah. Peranti ini akan ingat PIN anda.</p>
     <input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN" maxlength="20">
     <div class="pinerr" id="pinerr" role="alert"></div>
     <div class="pinrow"><button type="button" class="pinno" id="pinno">Batal</button><button type="submit" class="pinok" id="pinok">Masuk</button></div>
@@ -208,14 +241,22 @@ footer{text-align:center;margin-top:10px}
 {
 const CFG=window.JADUAL||{};
 const COLS=[['#3f8fe0','#e5f1ff','#8cc4ff'],['#e2609c','#ffe8f3','#ff9fcb'],['#3e9b4f','#e3f6dc','#9be08a'],['#7b5cd6','#efe8fe','#c3aaff'],['#e07a1f','#ffeedd','#ffbf80'],['#1f9e9a','#dcf6f4','#7fe0dc']];
-const LIST=Array.isArray(CFG.CHILDREN)&&CFG.CHILDREN.length?CFG.CHILDREN
-  :[{name:CFG.CHILD_1||'Anak 1',type:'boy'},{name:CFG.CHILD_2||'Anak 2',type:'girl'}];
-// codes F and A keep ticks saved before more children could be added
-// no photo: each boy or girl gets the next cartoon character (img/boy-1.svg … boy-3.svg, girl-1.svg … girl-3.svg)
-const seen={boy:0,girl:0};
-const KIDS=LIST.map((x,i)=>{const t=x&&/^(girl|perempuan|p)$/i.test(x.type||'')?'girl':'boy',col=COLS[i%COLS.length];
-  const cartoon='img/'+t+'-'+(seen[t]++%3+1)+'.svg';
-  return [i===0?'F':i===1?'A':'C'+(i+1),(x&&x.name)||'Anak '+(i+1),(x&&x.photo)||cartoon,cartoon,`--c:${col[0]};--s:${col[1]};--l:${col[2]}`]});
+const CARTOONS={boy:['img/boy-1.svg','img/boy-2.svg','img/boy-3.svg'],girl:['img/girl-1.svg','img/girl-2.svg','img/girl-3.svg']};
+const okPhoto=p=>typeof p==='string'&&(/^img\/[\w.-]+$/.test(p)||/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(p));
+const colVar=i=>{const c=COLS[i%COLS.length];return `--c:${c[0]};--s:${c[1]};--l:${c[2]}`};
+// Each child keeps a code so their ticks stay theirs: F and A for the first two, then a unique code.
+function normalize(list){
+  const seen={boy:0,girl:0},used=new Set();
+  return (Array.isArray(list)?list:[]).slice(0,8).map((x,i)=>{x=x||{};
+    const type=/^(girl|perempuan|p)$/i.test(x.type||'')?'girl':'boy';
+    let code=typeof x.code==='string'&&/^[A-Za-z0-9]{1,12}$/.test(x.code)?x.code:(i===0?'F':i===1?'A':'C'+(i+1));
+    if(used.has(code))code='C'+i+Date.now().toString(36);used.add(code);
+    const cartoon=CARTOONS[type][seen[type]++%3];
+    return {code,name:String(x.name||'Anak '+(i+1)).slice(0,30),type,photo:okPhoto(x.photo)?x.photo:'',cartoon}});
+}
+const fromFile=normalize(Array.isArray(CFG.CHILDREN)&&CFG.CHILDREN.length?CFG.CHILDREN
+  :[{name:CFG.CHILD_1||'Anak 1',type:'boy'},{name:CFG.CHILD_2||'Anak 2',type:'girl'}]);
+let CHILDREN=fromFile,KIDS=[];
 const DAYS=['Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu','Ahad'];
 const DCOL=['#ffc6dd','#bfe0ff','#d6f2a6','#e0d0fb','#b8f0df','#ffe69a','#ffd2ad'];
 const PLAN=['ISNIN','SELASA','RABU','KHAMIS','JUMAAT'].map(d=>Array.isArray(CFG[d])?CFG[d]:['','']);
@@ -226,10 +267,20 @@ const STAR=on=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7
 
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-$('thead').insertAdjacentHTML('beforeend',KIDS.map(([c,n,,,v])=>`<th class="k" style="${v}">${esc(n)}</th>`).join(''));
-$('rhead').innerHTML='<span></span>'+KIDS.map(([c,n,,,v])=>`<span>${esc(n)}</span>`).join('');
-document.documentElement.style.setProperty('--n',KIDS.length);
-if(KIDS.length>2)document.documentElement.classList.add('many');
+function applyKids(list){
+  CHILDREN=normalize(list);if(!CHILDREN.length)CHILDREN=fromFile;
+  KIDS=CHILDREN.map((x,i)=>[x.code,x.name,x.photo||x.cartoon,x.cartoon,colVar(i)]);
+  for(const th of document.querySelectorAll('#thead th.k'))th.remove();
+  $('thead').insertAdjacentHTML('beforeend',KIDS.map(([c,n,,,v])=>`<th class="k" style="${v}">${esc(n)}</th>`).join(''));
+  $('rhead').innerHTML='<span></span>'+KIDS.map(([c,n])=>`<span>${esc(n)}</span>`).join('');
+  document.documentElement.style.setProperty('--n',KIDS.length);
+  document.documentElement.classList.toggle('many',KIDS.length>2);
+}
+const LSK='jadual-cuti-children-v1';
+let kidsJSON='';
+function useKids(list,fromServer){const j=JSON.stringify(list||null);if(j===kidsJSON)return false;kidsJSON=j;applyKids(list||fromFile);
+  if(fromServer!==undefined)try{localStorage.setItem(LSK,j)}catch(e){}return true}
+{let cached=null;try{cached=JSON.parse(localStorage.getItem(LSK))}catch(e){}useKids(Array.isArray(cached)?cached:null)}
 const pad=n=>String(n).padStart(2,'0');
 const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const monday=d=>{const m=new Date(d.getFullYear(),d.getMonth(),d.getDate());m.setDate(m.getDate()-(m.getDay()+6)%7);return m};
@@ -246,8 +297,14 @@ const API=remote?CFG.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/ticks':'';
 const HDR=remote?{apikey:CFG.SUPABASE_ANON_KEY,'Content-Type':'application/json',...(/^sb_/.test(CFG.SUPABASE_ANON_KEY)?{}:{Authorization:'Bearer '+CFG.SUPABASE_ANON_KEY})}:{};
 const fam=encodeURIComponent(CFG.FAMILY||'keluarga');
 function status(t){$('status').textContent=t}
+const SETAPI=remote?CFG.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/settings':'';
+async function pullKids(){
+  try{const r=await fetch(SETAPI+'?select=data&family=eq.'+fam,{headers:HDR});if(!r.ok)return;
+    const rows=await r.json();const d=rows[0]&&rows[0].data;if(useKids(d&&Array.isArray(d.children)?d.children:null,true))render()}catch(e){}
+}
 async function pull(){
   if(!remote)return;
+  pullKids();
   try{const r=await fetch(API+'?select=k&family=eq.'+fam,{headers:HDR});if(!r.ok)throw r.status;
     const rows=await r.json();ticks=new Set(rows.map(x=>x.k));saveLocal();render();status('Disegerakkan ✓ semua peranti melihat tanda yang sama')}
   catch(e){status('Tiada sambungan — tanda disimpan dalam peranti ini dahulu.')}
@@ -285,6 +342,61 @@ $('pinform').addEventListener('submit',async e=>{
 function lockLabel(){const b=$('lockbtn');b.hidden=!remote;b.textContent=pin?'Kunci peranti ini (lupakan PIN)':'Masukkan PIN keluarga'}
 $('lockbtn').onclick=()=>{if(pin){setPin('');status('Peranti ini dikunci. PIN diperlukan untuk menanda.')}else askPin(null)};
 lockLabel();
+
+/* ---- editor: names, boy/girl, pictures ---- */
+let draft=[],editFocus=null;
+function drawEditor(){
+  $('erows').innerHTML=draft.map((x,i)=>{const pics=CARTOONS[x.type].concat(CARTOONS[x.type==='boy'?'girl':'boy']);
+    const cur=x.photo||x.cartoon;
+    return `<div class="erow" style="${colVar(i)}" data-i="${i}"><img class="eava" src="${esc(cur)}" alt="">
+    <div><input type="text" value="${esc(x.name)}" data-f="name" aria-label="Nama anak ${i+1}" maxlength="30">
+    <div class="seg" role="group" aria-label="Lelaki atau perempuan"><button type="button" data-f="boy" aria-pressed="${x.type==='boy'}">Lelaki</button><button type="button" data-f="girl" aria-pressed="${x.type==='girl'}">Perempuan</button></div>
+    <div class="pics">${(x.own&&!pics.includes(x.own)?[x.own]:[]).concat(x.photo&&x.photo!==x.own&&!pics.includes(x.photo)?[x.photo]:[]).map(p=>`<button type="button" class="pic" data-f="pic" data-p="${esc(p)}" aria-pressed="${cur===p}" aria-label="Foto"><img src="${esc(p)}" alt=""></button>`).join('')}${pics.map(p=>`<button type="button" class="pic" data-f="pic" data-p="${p}" aria-pressed="${cur===p}" aria-label="Gambar ${p.slice(4,-4)}"><img src="${p}" alt=""></button>`).join('')}
+
+    <label class="upl">Muat naik foto<input type="file" accept="image/*" data-f="file"></label></div>
+    ${draft.length>1?`<button type="button" class="ebtn rm" data-f="rm">${x.sure?'Pasti buang? Tanda lama disimpan':'Buang anak ini'}</button>`:''}</div></div>`}).join('');
+  $('eadd').hidden=draft.length>=6;
+}
+function openEditor(){editFocus=document.activeElement;draft=CHILDREN.map(x=>({...x,own:x.photo,sure:false}));$('editerr').textContent='';drawEditor();$('editbox').hidden=false;$('erows').querySelector('input').focus()}
+function closeEditor(){$('editbox').hidden=true;if(editFocus&&editFocus.focus)editFocus.focus()}
+async function shrink(file){
+  const url=URL.createObjectURL(file);
+  try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+    const S=240,c=document.createElement('canvas');c.width=c.height=S;const w=img.naturalWidth,h=img.naturalHeight,m=Math.min(w,h);
+    c.getContext('2d').drawImage(img,(w-m)/2,(h-m)*0.3,m,m,0,0,S,S);return c.toDataURL('image/jpeg',0.82)}
+  finally{URL.revokeObjectURL(url)}
+}
+$('editbtn').onclick=openEditor;
+$('editno').onclick=closeEditor;
+$('editbox').addEventListener('keydown',e=>{if(e.key==='Escape')closeEditor()});
+$('erows').addEventListener('input',e=>{const r=e.target.closest('.erow');if(r&&e.target.dataset.f==='name')draft[+r.dataset.i].name=e.target.value});
+$('erows').addEventListener('click',e=>{const b=e.target.closest('[data-f]'),r=e.target.closest('.erow');if(!b||!r)return;const x=draft[+r.dataset.i],f=b.dataset.f;
+  if(f==='boy'||f==='girl'){const wasCartoon=!x.photo||x.photo.startsWith('img/');x.type=f;x.cartoon=CARTOONS[f][0];if(wasCartoon)x.photo=''}
+  else if(f==='pic'){const v=b.dataset.p;if(okPhoto(v))x.photo=v}
+  else if(f==='rm'){if(!x.sure){x.sure=true}else draft.splice(+r.dataset.i,1)}
+  else return;
+  drawEditor()});
+$('erows').addEventListener('change',async e=>{if(e.target.dataset.f!=='file'||!e.target.files[0])return;const r=e.target.closest('.erow');
+  $('editerr').textContent='Memproses foto…';
+  try{draft[+r.dataset.i].photo=await shrink(e.target.files[0]);$('editerr').textContent='';drawEditor()}
+  catch(err){$('editerr').textContent='Foto ini tidak dapat dibuka. Cuba foto lain (JPG atau PNG).'}});
+$('eadd').onclick=()=>{const t=draft.filter(x=>x.type==='boy').length<=draft.filter(x=>x.type==='girl').length?'boy':'girl';
+  draft.push({code:'C'+Date.now().toString(36),name:'Anak '+(draft.length+1),type:t,photo:'',cartoon:''});
+  draft=normalize(draft).map((x,i)=>({...x,photo:draft[i].photo,own:draft[i].own}));drawEditor();const ins=$('erows').querySelectorAll('input[type=text]');ins[ins.length-1].select()};
+async function saveKids(list){
+  if(!remote){useKids(list,false);try{localStorage.setItem(LSK,JSON.stringify(list))}catch(e){}render();closeEditor();status('Disimpan dalam peranti ini ✓');return}
+  $('editok').disabled=true;$('editerr').textContent='Menyimpan…';
+  try{await rpc('save_settings',{p_family:CFG.FAMILY||'keluarga',p_data:{children:list},p_pin:pin});
+    useKids(list,true);render();closeEditor();status('Perubahan disimpan ✓ semua peranti akan melihatnya')}
+  catch(e){if(/wrong_pin/.test(e.message)){setPin('');$('editerr').textContent='';askPin(()=>saveKids(list))}
+    else if(/too_big/.test(e.message))$('editerr').textContent='Foto terlalu besar. Cuba foto lain.';
+    else if(/save_settings|404|PGRST202/.test(e.message))$('editerr').textContent='Pangkalan data belum dikemas kini. Jalankan supabase.sql terkini (lihat README).';
+    else $('editerr').textContent='Tidak dapat disimpan. Semak internet dan cuba lagi.'}
+  $('editok').disabled=false;
+}
+$('editform').addEventListener('submit',e=>{e.preventDefault();
+  const list=draft.map(x=>({code:x.code,name:(x.name||'').trim()||'Anak',type:x.type,photo:x.photo}));
+  if(remote&&!pin)askPin(()=>saveKids(list));else saveKids(list)});
 
 const W=()=>dkey(mon);
 const has=k=>ticks.has(W()+'|'+k);

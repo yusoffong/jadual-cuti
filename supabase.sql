@@ -72,7 +72,36 @@ revoke all on function public.set_tick(text, text, boolean, text) from public;
 grant execute on function public.check_pin(text, text) to anon;
 grant execute on function public.set_tick(text, text, boolean, text) to anon;
 
--- 5. YOUR FAMILY NAME AND PIN: change both, keep the quote marks ' '.
+-- 5. Children's names and pictures (changed from the app's "Ubah anak & gambar" button)
+create table if not exists public.settings (
+  family text primary key,
+  data jsonb not null,
+  updated_at timestamptz not null default now()
+);
+alter table public.settings enable row level security;
+drop policy if exists "read settings" on public.settings;
+create policy "read settings" on public.settings for select to anon using (true);
+grant select on public.settings to anon;
+revoke insert, update, delete on public.settings from anon, authenticated;
+
+create or replace function public.save_settings(p_family text, p_data jsonb, p_pin text)
+returns void
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  if not public.check_pin(p_family, p_pin) then
+    raise exception 'wrong_pin';
+  end if;
+  if octet_length(p_data::text) > 400000 then
+    raise exception 'too_big';
+  end if;
+  insert into public.settings (family, data, updated_at) values (p_family, p_data, now())
+  on conflict (family) do update set data = excluded.data, updated_at = now();
+end $$;
+revoke all on function public.save_settings(text, jsonb, text) from public;
+grant execute on function public.save_settings(text, jsonb, text) to anon;
+
+-- 6. YOUR FAMILY NAME AND PIN: change both, keep the quote marks ' '.
 --    The family name must match FAMILY in index.html.
 --    Use at least 6 numbers. Run this file again any time to change the PIN.
 insert into private.family_pins (family, pin_hash)

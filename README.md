@@ -117,6 +117,9 @@ To choose one yourself, put its name in `photo`, for example `photo: "img/girl-2
 | **Boys** | <img src="img/boy-1.svg" width="80" alt="boy-1"><br>`img/boy-1.svg` | <img src="img/boy-2.svg" width="80" alt="boy-2"><br>`img/boy-2.svg` | <img src="img/boy-3.svg" width="80" alt="boy-3"><br>`img/boy-3.svg` |
 | **Girls** | <img src="img/girl-1.svg" width="80" alt="girl-1"><br>`img/girl-1.svg` | <img src="img/girl-2.svg" width="80" alt="girl-2"><br>`img/girl-2.svg` | <img src="img/girl-3.svg" width="80" alt="girl-3"><br>`img/girl-3.svg` |
 
+💡 **Easier way, once Supabase is set up (Part 5):** you can change names and pictures, add children and upload photos
+**right on the app**. Tap **✎ Ubah anak & gambar** (see "Changing things later"). The list here is only the starting point.
+
 **To add another child:** copy one whole line (from `{` to `},`), paste it underneath, then change the name and type.
 Each child gets their own colour automatically: 1st blue, 2nd pink, 3rd green, 4th purple, 5th orange, 6th teal.
 Up to 4 children fit nicely on a phone.
@@ -260,8 +263,8 @@ The publishable key is meant to be public, so it's safe to put in your page.
 | I want to… | How |
 |---|---|
 | Change the subjects or names | On GitHub, open `index.html`, click the pencil ✏️, change the words in the settings box at the top (Part 3), then **Commit changes**. The app updates in 1–2 minutes. |
-| Add a child | Add a new line at the **bottom** of `CHILDREN` (Part 3). They get their own colour and tick boxes. |
-| Change a child's picture | Upload a photo to the `img` folder and put its name in `photo` (Part 3b). |
+| Change a name or picture, add or remove a child | **On the app:** tap **✎ Ubah anak & gambar** (above the children's cards). Change the name, choose **Lelaki/Perempuan**, tap a cartoon or **Muat naik foto** to use a photo from your phone, then tap **Simpan** and type the PIN. Every phone sees the change. Removing a child keeps everyone else's ticks safe. |
+| Do the same without Supabase | Edit the `CHILDREN` list in `index.html` (Part 3) and upload photos to the `img` folder (Part 3b). Changes made with the app button then stay on that one phone only. |
 | Change the PIN | Run `supabase.sql` again in Supabase with a new PIN on the last line (Part 5b). Every phone will ask for the new PIN. |
 | Stop one phone or tablet from ticking | In the app, tap **"Kunci peranti ini"** at the very bottom. That device will need the PIN again to tick. |
 | Start the next holiday fresh | Nothing to do. Every week starts empty, and old weeks are kept. |
@@ -275,6 +278,7 @@ The publishable key is meant to be public, so it's safe to put in your page.
 |---|---|
 | Settings → Pages says I need to upgrade | Your copy is private. Go to **Settings → General**, scroll to the bottom, click **Change visibility → Make public**, then try Part 4 again. |
 | The page shows "404" | Wait 2 more minutes and refresh. Check that the address ends with `/jadual-cuti/`. |
+| After **Simpan** it says **"Pangkalan data belum dikemas kini"** | Your Supabase was set up before this button existed. Run `supabase.sql` again (Part 5b). Remember to put **your PIN** on the last line again. |
 | A child shows a cartoon instead of their photo | The photo name in `photo` doesn't exactly match the file in the `img` folder. Check spelling, capital letters and the `img/` in front. |
 | The page is blank, or names show as "Anak 1" | A quote mark `"` or comma `,` is probably missing in the settings. Open `index.html`, compare it carefully with the example in Part 3, fix it and commit again. |
 | Bottom line says **"Tiada sambungan"** | 1) Check the two codes in 5d are inside the quotes, with nothing extra. 2) Run `supabase.sql` again in Supabase (Part 5b). It gives the app permission to read the ticks. 3) Check the Supabase project isn't paused. |
@@ -292,8 +296,9 @@ The publishable key is meant to be public, so it's safe to put in your page.
 |---|---|
 | Anyone with your app's address | ✅ **look** at the chart · 🔒 **cannot** tick or untick without the PIN |
 | Someone who reads your code on GitHub | 🔒 **cannot** find the PIN. It's only kept, scrambled, inside Supabase |
-| Someone trying to change ticks without the app | 🔒 **refused** by Supabase |
+| Someone trying to change ticks, names or pictures without the PIN | 🔒 **refused** by Supabase |
 | Someone guessing PINs | 🐢 each wrong guess is slowed down, so a 6-number PIN would take far too long to guess |
 | Other GitHub users | ✅ can look at and copy your code · 🔒 **cannot** change your page |
 
+Photos uploaded with **Muat naik foto** are shrunk to a small picture, but anyone with the address can see them, like the rest of the chart.
 The chart can be *seen* by anyone with the address, so share the address only with people you're happy to have looking.
