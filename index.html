@@ -14,7 +14,8 @@
    Leave SUPABASE_URL and SUPABASE_ANON_KEY empty ("") to save ticks on each device only. */
 window.JADUAL = {
   // Your children, one per line. type is "boy" or "girl".
-  // photo is a picture in the img folder. Leave it "" to use a cartoon boy or girl.
+  // photo is a picture in the img folder. Leave it "" to get a cartoon boy or girl,
+  // or pick one: img/boy-1.svg, img/boy-2.svg, img/boy-3.svg, img/girl-1.svg, img/girl-2.svg, img/girl-3.svg
   // To add a child, copy a line, change it, and keep the comma at the end.
   CHILDREN: [
     { name: "Furqan", type: "boy",  photo: "img/child1.webp" },
@@ -210,8 +211,11 @@ const COLS=[['#3f8fe0','#e5f1ff','#8cc4ff'],['#e2609c','#ffe8f3','#ff9fcb'],['#3
 const LIST=Array.isArray(CFG.CHILDREN)&&CFG.CHILDREN.length?CFG.CHILDREN
   :[{name:CFG.CHILD_1||'Anak 1',type:'boy'},{name:CFG.CHILD_2||'Anak 2',type:'girl'}];
 // codes F and A keep ticks saved before more children could be added
+// no photo: each boy or girl gets the next cartoon character (img/boy-1.svg … boy-3.svg, girl-1.svg … girl-3.svg)
+const seen={boy:0,girl:0};
 const KIDS=LIST.map((x,i)=>{const t=x&&/^(girl|perempuan|p)$/i.test(x.type||'')?'girl':'boy',col=COLS[i%COLS.length];
-  return [i===0?'F':i===1?'A':'C'+(i+1),(x&&x.name)||'Anak '+(i+1),(x&&x.photo)||'img/'+t+'.svg','img/'+t+'.svg',`--c:${col[0]};--s:${col[1]};--l:${col[2]}`]});
+  const cartoon='img/'+t+'-'+(seen[t]++%3+1)+'.svg';
+  return [i===0?'F':i===1?'A':'C'+(i+1),(x&&x.name)||'Anak '+(i+1),(x&&x.photo)||cartoon,cartoon,`--c:${col[0]};--s:${col[1]};--l:${col[2]}`]});
 const DAYS=['Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu','Ahad'];
 const DCOL=['#ffc6dd','#bfe0ff','#d6f2a6','#e0d0fb','#b8f0df','#ffe69a','#ffd2ad'];
 const PLAN=['ISNIN','SELASA','RABU','KHAMIS','JUMAAT'].map(d=>Array.isArray(CFG[d])?CFG[d]:['','']);

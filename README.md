@@ -80,7 +80,7 @@ Whatever you change from now on only changes **your** copy.
 
 4. Change **only the words inside the quote marks `" "`**:
    - `name`: your child's name.
-   - `type`: `"boy"` or `"girl"`. If there's no photo, this picks the cartoon boy 👦 or cartoon girl 👧 picture.
+   - `type`: `"boy"` or `"girl"`. If there's no photo, the app gives each boy or girl the next cartoon character (see the pictures below).
    - `photo`: change it to `""` (two quote marks with nothing inside) for now, so the cartoon picture is used.
      (`child1.webp` and `child2.webp` are photos of Furqan and Aisy. To use your own photos, see **Part 3b**.)
    - `ISNIN` to `JUMAAT`: the subject at **9.00** first, then the subject at **10.00**.
@@ -108,6 +108,14 @@ Whatever you change from now on only changes **your** copy.
     { name: "Hassan", type: "boy",  photo: "" },
   ],
 ```
+
+**The cartoon characters.** With `photo: ""`, boys get the boy characters in order and girls get the girl characters.
+To choose one yourself, put its name in `photo`, for example `photo: "img/girl-2.svg"`.
+
+| | 1 | 2 | 3 |
+|---|---|---|---|
+| **Boys** | <img src="img/boy-1.svg" width="80" alt="boy-1"><br>`img/boy-1.svg` | <img src="img/boy-2.svg" width="80" alt="boy-2"><br>`img/boy-2.svg` | <img src="img/boy-3.svg" width="80" alt="boy-3"><br>`img/boy-3.svg` |
+| **Girls** | <img src="img/girl-1.svg" width="80" alt="girl-1"><br>`img/girl-1.svg` | <img src="img/girl-2.svg" width="80" alt="girl-2"><br>`img/girl-2.svg` | <img src="img/girl-3.svg" width="80" alt="girl-3"><br>`img/girl-3.svg` |
 
 **To add another child:** copy one whole line (from `{` to `},`), paste it underneath, then change the name and type.
 Each child gets their own colour automatically: 1st blue, 2nd pink, 3rd green, 4th purple, 5th orange, 6th teal.
