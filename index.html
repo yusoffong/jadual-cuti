@@ -102,6 +102,16 @@ footer{text-align:center;margin-top:10px}
 .board{display:inline-block;background:#d9a05b;color:#4a2b0c;font-weight:800;font-size:22px;padding:8px 30px;border-radius:14px;box-shadow:0 5px 0 #a86f2f;border:3px solid #f0c58a}
 .status{font-size:14px;color:var(--mute);margin-top:14px;min-height:1.5em}
 .grass{height:70px;background:radial-gradient(ellipse at 20% 100%,#8fd16a 40%,transparent 41%),radial-gradient(ellipse at 70% 100%,#a8dc6a 45%,transparent 46%),#bfe88a;margin-top:-30px}
+.pinbox{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:#1f2c6680}
+.pinbox[hidden]{display:none}
+.pincard{background:#fff;border-radius:26px;padding:24px;width:min(380px,100%);box-shadow:0 8px 0 #e3ecf7,0 24px 60px #1f2c6655;text-align:center}
+.pincard h2{margin-bottom:4px}.pincard p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.pincard input{width:100%;font:700 26px/1 "Baloo 2",system-ui;letter-spacing:8px;text-align:center;padding:12px;border:3px solid #c9d9ee;border-radius:16px;color:var(--ink)}
+.pincard input:focus{outline:none;border-color:#6c5bb5}
+.pinerr{color:#d23c6c;font-weight:700;min-height:1.6em;margin:8px 0 4px;font-size:15px}
+.pinrow{display:flex;gap:10px}.pinrow button{flex:1;min-height:48px;border:0;border-radius:16px;font-weight:800}
+.pinok{background:#6c5bb5;color:#fff;box-shadow:0 4px 0 #4b3e8c}.pinno{background:#eef2f8}
+.lockbtn{border:0;background:none;color:var(--mute);text-decoration:underline;font-size:14px;min-height:44px;padding:0 10px}
 .confetti{position:fixed;top:-12px;width:10px;height:14px;border-radius:3px;pointer-events:none;z-index:9;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translate(var(--x),105vh) rotate(720deg);opacity:.6}}
 @media(max-width:720px){.grid2{grid-template-columns:minmax(0,1fr)}.kids{grid-template-columns:minmax(0,1fr)}}
@@ -170,9 +180,19 @@ footer{text-align:center;margin-top:10px}
   <div class="board">Selamat Mencuba! ☺</div>
   <p style="font-weight:800;color:#e2609c;font-size:20px;margin:14px 0 0">Anak Soleh, Anak Hebat ♥</p>
   <p class="status" id="status"></p>
+  <button class="lockbtn" id="lockbtn" hidden></button>
 </footer>
 </div>
 <div class="grass" aria-hidden="true"></div>
+<div class="pinbox" id="pinbox" hidden>
+  <form class="pincard" id="pinform" role="dialog" aria-modal="true" aria-labelledby="pintitle">
+    <h2 id="pintitle">PIN keluarga</h2>
+    <p>Masukkan PIN untuk menanda. Peranti ini akan ingat PIN anda.</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN" maxlength="20">
+    <div class="pinerr" id="pinerr" role="alert"></div>
+    <div class="pinrow"><button type="button" class="pinno" id="pinno">Batal</button><button type="submit" class="pinok" id="pinok">Masuk</button></div>
+  </form>
+</div>
 
 <script>
 {
@@ -214,14 +234,39 @@ async function pull(){
     const rows=await r.json();ticks=new Set(rows.map(x=>x.k));saveLocal();render();status('Disegerakkan ✓ semua peranti melihat tanda yang sama')}
   catch(e){status('Tiada sambungan — tanda disimpan dalam peranti ini dahulu.')}
 }
+const RPC=remote?CFG.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/rpc/':'';
+const PK='jadual-cuti-pin';
+let pin='';try{pin=localStorage.getItem(PK)||''}catch(e){}
+const setPin=v=>{pin=v;try{v?localStorage.setItem(PK,v):localStorage.removeItem(PK)}catch(e){}lockLabel()};
+async function rpc(fn,body){const r=await fetch(RPC+fn,{method:'POST',headers:HDR,body:JSON.stringify(body)});
+  let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw new Error((j&&j.message)||String(r.status));return j}
 async function push(k,on){
   saveLocal();if(!remote)return;
-  try{const r=on
-      ?await fetch(API,{method:'POST',headers:{...HDR,Prefer:'resolution=merge-duplicates'},body:JSON.stringify({family:CFG.FAMILY||'keluarga',k})})
-      :await fetch(API+'?family=eq.'+fam+'&k=eq.'+encodeURIComponent(k),{method:'DELETE',headers:HDR});
-    if(!r.ok)throw r.status;status('Disimpan ✓')}
-  catch(e){status('Tidak dapat disimpan ke awan. Cuba lagi.')}
+  try{await rpc('set_tick',{p_family:CFG.FAMILY||'keluarga',p_k:k,p_on:on,p_pin:pin});status('Disimpan ✓')}
+  catch(e){on?ticks.delete(k):ticks.add(k);saveLocal();render();
+    if(/wrong_pin/.test(e.message)){setPin('');status('PIN salah atau telah ditukar. Sila masukkan PIN semula.');askPin(()=>toggle(k))}
+    else status('Tidak dapat disimpan ke awan. Semak internet dan cuba lagi.')}
 }
+function toggle(k,x){const on=!ticks.has(k);on?ticks.add(k):ticks.delete(k);render();push(k,on);if(on)confetti(x||innerWidth/2)}
+
+/* PIN box */
+let pending=null,lastFocus=null;
+function askPin(then){pending=then;lastFocus=document.activeElement;$('pin').value='';$('pinerr').textContent='';$('pinbox').hidden=false;$('pin').focus()}
+function closePin(){$('pinbox').hidden=true;pending=null;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$('pinno').onclick=closePin;
+$('pinbox').addEventListener('keydown',e=>{if(e.key==='Escape')closePin()});
+$('pinform').addEventListener('submit',async e=>{
+  e.preventDefault();const v=$('pin').value.trim();if(!v){$('pinerr').textContent='Sila taip PIN.';return}
+  $('pinok').disabled=true;$('pinerr').textContent='Menyemak…';
+  try{const ok=await rpc('check_pin',{p_family:CFG.FAMILY||'keluarga',p_pin:v});
+    if(ok===true){setPin(v);const f=pending;closePin();status('PIN betul ✓ anda boleh menanda sekarang.');if(f)f()}
+    else{$('pinerr').textContent='PIN salah. Cuba lagi.';$('pin').select()}}
+  catch(err){$('pinerr').textContent='Tiada sambungan. Semak internet.'}
+  $('pinok').disabled=false;
+});
+function lockLabel(){const b=$('lockbtn');b.hidden=!remote;b.textContent=pin?'Kunci peranti ini (lupakan PIN)':'Masukkan PIN keluarga'}
+$('lockbtn').onclick=()=>{if(pin){setPin('');status('Peranti ini dikunci. PIN diperlukan untuk menanda.')}else askPin(null)};
+lockLabel();
 
 const W=()=>dkey(mon);
 const has=k=>ticks.has(W()+'|'+k);
@@ -258,7 +303,7 @@ function confetti(x){
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('.tick');
-  if(t){const k=W()+'|'+t.dataset.k,on=!ticks.has(k);on?ticks.add(k):ticks.delete(k);render();push(k,on);if(on)confetti(e.clientX||innerWidth/2);return}
+  if(t){const k=W()+'|'+t.dataset.k,x=e.clientX;if(remote&&!pin)askPin(()=>toggle(k,x));else toggle(k,x);return}
   const d=e.target.closest('.dtab');if(d){rday=+d.dataset.d;render()}
 });
 $('prev').onclick=()=>{mon.setDate(mon.getDate()-7);render()};

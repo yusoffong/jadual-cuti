@@ -135,9 +135,22 @@ If you want the ticks to be **the same on every phone**, do Part 5.
 1. In the menu on the left, click **SQL Editor** (the icon that looks like `>_`).
 2. Back on GitHub, open the file **`supabase.sql`** in your copy. Select **all** the text in it and copy it (Ctrl+A, then Ctrl+C).
 3. Go back to Supabase, click in the big empty box, and paste (Ctrl+V).
-4. Click the green **Run** button (bottom right).
-5. You should see **"Success. No rows returned"**. ✅
+4. **Choose your family PIN.** Scroll to the **very bottom** of the text you pasted. You'll see:
+
+   ```
+   values ('keluarga-furqan-aisy', extensions.crypt('123456', ...
+   ```
+
+   - Change `keluarga-furqan-aisy` to **the same family name** you typed for `FAMILY` in Part 3.
+   - Change `123456` to **your own secret PIN** (at least 6 numbers). Don't use your bank PIN!
+   - Keep the small quote marks `' '` around both.
+5. Click the green **Run** button (bottom right).
+6. You should see **"Success. No rows returned"**. ✅
    (It's safe to click Run again if you're not sure it worked.)
+
+🔒 **What the PIN does:** anyone with your app's address can **look** at the chart,
+but only people who know the PIN can **tick or untick** boxes. The PIN is checked inside Supabase,
+so it is never in your page or on GitHub. To change the PIN later, run this whole step again with a new PIN.
 
 ### 5c. Copy your two Supabase codes
 
@@ -172,6 +185,8 @@ The publishable key is meant to be public, so it's safe to put in your page.
 ## Using the app every day
 
 - Tap a box when a session or routine is **done**. Tap it again to remove the tick.
+- **The first time** you tap a box on a phone, the app asks for the **family PIN**. Type it once; that phone remembers it.
+- To stop a phone from ticking (for example a shared tablet), tap **"Kunci peranti ini"** at the very bottom of the app.
 - **Rutin malam:** tap the day name (Isnin, Selasa…) to choose the day. Today has a ★.
 - Use **‹ ›** to see earlier or later weeks, and **Minggu ini** to come back to this week.
 - Every new week starts with empty boxes. Old weeks are kept.
@@ -186,9 +201,12 @@ The publishable key is meant to be public, so it's safe to put in your page.
 | The page shows "404" | Wait 2 more minutes and refresh. Check that the address ends with `/jadual-cuti/`. |
 | The page is blank, or names show as "Anak 1" | A quote mark `"` or comma `,` is probably missing in the settings. Open `index.html`, compare it carefully with the example in Part 3, fix it and commit again. |
 | Bottom line says **"Tiada sambungan"** | 1) Check the two codes in 5d are inside the quotes, with nothing extra. 2) Run `supabase.sql` again in Supabase (Part 5b). Its last line gives the app permission to save. |
-| Bottom line says **"Tidak dapat disimpan ke awan"** | Run `supabase.sql` again (Part 5b). |
+| Bottom line says **"Tidak dapat disimpan ke awan"** | Run `supabase.sql` again (Part 5b). Make sure your PIN is in it. |
+| It says **"PIN salah"** but I'm sure the PIN is right | The family name at the bottom of `supabase.sql` must be exactly the same as `FAMILY` in `index.html`. Fix it, then run `supabase.sql` again. |
+| I forgot the PIN | Run `supabase.sql` again with a new PIN (Part 5b). Every phone will ask for the new PIN. |
 | Changes I made don't show | Wait 1–2 minutes, then refresh. On a phone, close the tab and open it again. |
 | Supabase project says "paused" | Free projects pause after about a week with no use. Sign in to Supabase and click **Restore project**. |
 
 **Is my data safe?** Only you can change your copy on GitHub. Other people can only *look* at it.
-The ticks, though, can be changed by anyone who has your app's address, so share the address only with your family.
+With Supabase and a PIN, only people who know the PIN can change the ticks. Anyone with the address can still *see* them,
+so share the address only with people you're happy to have looking.
