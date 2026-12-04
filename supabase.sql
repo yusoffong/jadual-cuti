@@ -1,0 +1,15 @@
+-- Run this once in Supabase: SQL Editor -> New query -> paste -> Run
+create table if not exists public.ticks (
+  family text not null,
+  k text not null,
+  created_at timestamptz not null default now(),
+  primary key (family, k)
+);
+
+alter table public.ticks enable row level security;
+
+-- The page uses the public "anon" key, so allow it to read, add and remove ticks.
+create policy "read ticks"   on public.ticks for select to anon using (true);
+create policy "add ticks"    on public.ticks for insert to anon with check (true);
+create policy "update ticks" on public.ticks for update to anon using (true) with check (true);
+create policy "remove ticks" on public.ticks for delete to anon using (true);
