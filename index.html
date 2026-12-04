@@ -327,13 +327,17 @@ const RPC=remote?CFG.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/rpc/':'';
 const PK='jadual-cuti-pin';
 let pin='';try{pin=localStorage.getItem(PK)||''}catch(e){}
 const setPin=v=>{pin=v;try{v?localStorage.setItem(PK,v):localStorage.removeItem(PK)}catch(e){}lockLabel()};
-async function rpc(fn,body){const r=await fetch(RPC+fn,{method:'POST',headers:HDR,body:JSON.stringify(body)});
-  let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw new Error((j&&j.message)||String(r.status));return j}
+async function rpcRaw(fn,body){const r=await fetch(RPC+fn,{method:'POST',headers:HDR,body:JSON.stringify(body)});
+  let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw new Error((j&&(j.code+' '+j.message))||String(r.status));return j}
+// newer database functions answer 'ok', 'wrong_pin', 'locked'… instead of raising an error
+async function rpc(fn,body){const j=await rpcRaw(fn,body);if(typeof j==='string'&&j!=='ok')throw new Error(j);return j}
+const LOCKED='Terlalu banyak cubaan PIN salah. Tunggu 15 minit, kemudian cuba lagi.';
 async function push(k,on){
   saveLocal();if(!remote)return;
   try{await rpc('set_tick',{p_family:CFG.FAMILY||'keluarga',p_k:k,p_on:on,p_pin:pin});status('Disimpan ✓')}
   catch(e){on?ticks.delete(k):ticks.add(k);saveLocal();render();
     if(/wrong_pin/.test(e.message)){setPin('');status('PIN salah atau telah ditukar. Sila masukkan PIN semula.');askPin(()=>toggle(k))}
+    else if(/locked/.test(e.message))status(LOCKED);
     else status('Tidak dapat disimpan ke awan. Semak internet dan cuba lagi.')}
 }
 function toggle(k,x){const on=!ticks.has(k);on?ticks.add(k):ticks.delete(k);render();push(k,on);if(on)confetti(x||innerWidth/2)}
@@ -347,8 +351,11 @@ $('pinbox').addEventListener('keydown',e=>{if(e.key==='Escape')closePin()});
 $('pinform').addEventListener('submit',async e=>{
   e.preventDefault();const v=$('pin').value.trim();if(!v){$('pinerr').textContent='Sila taip PIN.';return}
   $('pinok').disabled=true;$('pinerr').textContent='Menyemak…';
-  try{const ok=await rpc('check_pin',{p_family:CFG.FAMILY||'keluarga',p_pin:v});
-    if(ok===true){setPin(v);const f=pending;closePin();status('PIN betul ✓ anda boleh menanda sekarang.');if(f)f()}
+  try{const body={p_family:CFG.FAMILY||'keluarga',p_pin:v};let st;
+    try{st=await rpcRaw('pin_status',body)}
+    catch(err){if(/PGRST202|404/.test(err.message))st=(await rpcRaw('check_pin',body))===true?'ok':'wrong_pin';else throw err}
+    if(st==='ok'){setPin(v);const f=pending;closePin();status('PIN betul ✓ anda boleh menanda sekarang.');if(f)f()}
+    else if(st==='locked'){$('pinerr').textContent=LOCKED}
     else{$('pinerr').textContent='PIN salah. Cuba lagi.';$('pin').select()}}
   catch(err){$('pinerr').textContent='Tiada sambungan. Semak internet.'}
   $('pinok').disabled=false;
@@ -404,6 +411,7 @@ async function saveKids(list){
   try{await rpc('save_settings',{p_family:CFG.FAMILY||'keluarga',p_data:{children:list},p_pin:pin});
     useKids(list,true);render();closeEditor();status('Perubahan disimpan ✓ semua peranti akan melihatnya')}
   catch(e){if(/wrong_pin/.test(e.message)){setPin('');$('editerr').textContent='';askPin(()=>saveKids(list))}
+    else if(/locked/.test(e.message))$('editerr').textContent=LOCKED;
     else if(/too_big/.test(e.message))$('editerr').textContent='Foto terlalu besar. Cuba foto lain.';
     else if(/save_settings|404|PGRST202/.test(e.message))$('editerr').textContent='Pangkalan data belum dikemas kini. Jalankan supabase.sql terkini (lihat README).';
     else $('editerr').textContent='Tidak dapat disimpan. Semak internet dan cuba lagi.'}

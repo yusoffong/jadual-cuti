@@ -32,43 +32,74 @@ create table if not exists private.family_pins (
 );
 alter table private.family_pins enable row level security;  -- extra lock: no policies, so only the PIN functions can read it
 
--- 3. Check a PIN (used when you type the PIN in the app)
+-- 3. Check a PIN. After 10 wrong PINs in 15 minutes, PIN checks for that family pause for 15 minutes.
+create table if not exists private.pin_attempts (
+  family text not null,
+  at timestamptz not null default now()
+);
+alter table private.pin_attempts enable row level security;
+create index if not exists pin_attempts_family_at on private.pin_attempts (family, at);
+
+-- Returns 'ok', 'wrong_pin' or 'locked'. (It returns instead of raising an error,
+-- so a wrong guess is always counted.)
+create or replace function public.pin_status(p_family text, p_pin text)
+returns text
+language plpgsql security definer set search_path = ''
+as $$
+declare ok boolean; fails int;
+begin
+  delete from private.pin_attempts where at < now() - interval '1 day';
+  select count(*) into fails from private.pin_attempts
+  where family = p_family and at > now() - interval '15 minutes';
+  if fails >= 10 then
+    return 'locked';
+  end if;
+  select pin_hash = extensions.crypt(p_pin, pin_hash) into ok
+  from private.family_pins where family = p_family;
+  if coalesce(ok, false) then
+    return 'ok';
+  end if;
+  if ok is not null then  -- only count guesses for families that exist
+    insert into private.pin_attempts (family) values (p_family);
+  end if;
+  perform pg_sleep(1);  -- slows down anyone guessing
+  return 'wrong_pin';
+end $$;
+
 create or replace function public.check_pin(p_family text, p_pin text)
 returns boolean
 language plpgsql security definer set search_path = ''
 as $$
-declare ok boolean;
 begin
-  select pin_hash = extensions.crypt(p_pin, pin_hash) into ok
-  from private.family_pins where family = p_family;
-  if not coalesce(ok, false) then
-    perform pg_sleep(1);  -- slows down anyone guessing
-    return false;
-  end if;
-  return true;
+  return public.pin_status(p_family, p_pin) = 'ok';
 end $$;
 
--- 4. Tick or untick, only with the right PIN
-create or replace function public.set_tick(p_family text, p_k text, p_on boolean, p_pin text)
-returns void
+-- 4. Tick or untick, only with the right PIN. Returns 'ok', 'wrong_pin', 'locked' or 'bad_key'.
+drop function if exists public.set_tick(text, text, boolean, text);
+create function public.set_tick(p_family text, p_k text, p_on boolean, p_pin text)
+returns text
 language plpgsql security definer set search_path = ''
 as $$
+declare st text := public.pin_status(p_family, p_pin);
 begin
-  if not public.check_pin(p_family, p_pin) then
-    raise exception 'wrong_pin';
+  if st <> 'ok' then
+    return st;
   end if;
   if length(p_k) > 40 then
-    raise exception 'bad_key';
+    return 'bad_key';
   end if;
   if p_on then
     insert into public.ticks (family, k) values (p_family, p_k) on conflict do nothing;
   else
     delete from public.ticks where family = p_family and k = p_k;
   end if;
+  return 'ok';
 end $$;
 
+revoke all on function public.pin_status(text, text) from public;
 revoke all on function public.check_pin(text, text) from public;
 revoke all on function public.set_tick(text, text, boolean, text) from public;
+grant execute on function public.pin_status(text, text) to anon;
 grant execute on function public.check_pin(text, text) to anon;
 grant execute on function public.set_tick(text, text, boolean, text) to anon;
 
@@ -84,19 +115,23 @@ create policy "read settings" on public.settings for select to anon using (true)
 grant select on public.settings to anon;
 revoke insert, update, delete on public.settings from anon, authenticated;
 
-create or replace function public.save_settings(p_family text, p_data jsonb, p_pin text)
-returns void
+-- Returns 'ok', 'wrong_pin', 'locked' or 'too_big'.
+drop function if exists public.save_settings(text, jsonb, text);
+create function public.save_settings(p_family text, p_data jsonb, p_pin text)
+returns text
 language plpgsql security definer set search_path = ''
 as $$
+declare st text := public.pin_status(p_family, p_pin);
 begin
-  if not public.check_pin(p_family, p_pin) then
-    raise exception 'wrong_pin';
+  if st <> 'ok' then
+    return st;
   end if;
   if octet_length(p_data::text) > 400000 then
-    raise exception 'too_big';
+    return 'too_big';
   end if;
   insert into public.settings (family, data, updated_at) values (p_family, p_data, now())
   on conflict (family) do update set data = excluded.data, updated_at = now();
+  return 'ok';
 end $$;
 revoke all on function public.save_settings(text, jsonb, text) from public;
 grant execute on function public.save_settings(text, jsonb, text) to anon;

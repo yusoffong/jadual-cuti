@@ -8,8 +8,6 @@
 Halaman web yang ceria di mana anak-anak menanda sesi belajar dan rutin malam setiap hari.
 Boleh dibuka di mana-mana telefon, tablet atau komputer. **Percuma sepenuhnya.**
 
-**Lihat contoh:** https://yusoffong.github.io/jadual-cuti/
-
 Apa yang anda boleh buat:
 
 - Setiap anak menanda **sesi belajar 9.00 dan 10.00** (Isnin hingga Jumaat).
@@ -25,8 +23,6 @@ Apa yang anda boleh buat:
 
 A cheerful web page where your children tick off their study sessions and night routine every day.
 It works on any phone, tablet or computer. It's completely free.
-
-**See it working:** https://yusoffong.github.io/jadual-cuti/
 
 What you'll be able to do:
 
@@ -534,6 +530,7 @@ The publishable key is meant to be public, so it's safe to put in your page.
 | Baris bawah tertulis **"Tiada sambungan"** | 1) Pastikan dua kod di 5d berada di dalam tanda petik, tanpa apa-apa tambahan. 2) Jalankan `supabase.sql` sekali lagi di Supabase (Bahagian 5b). Ia memberi aplikasi kebenaran membaca tanda. 3) Pastikan projek Supabase tidak berhenti seketika (paused). |
 | Baris bawah tertulis **"Tidak dapat disimpan ke awan"** | Jalankan `supabase.sql` sekali lagi (Bahagian 5b). Pastikan PIN anda ada di dalamnya. |
 | Tertulis **"PIN salah"** tetapi saya pasti PIN betul | Nama keluarga di bawah sekali `supabase.sql` mesti sama tepat dengan `FAMILY` dalam `index.html`. Betulkan, kemudian jalankan `supabase.sql` sekali lagi. |
+| Tertulis **"Terlalu banyak cubaan PIN salah"** | Terdapat 10 PIN salah dalam masa 15 minit, jadi PIN dikunci sementara untuk keselamatan. Tunggu 15 minit dan cuba lagi dengan PIN yang betul. Jika ia berulang sedangkan tiada siapa dalam keluarga tersilap PIN, mungkin orang luar sedang meneka. Tukar kepada PIN yang lebih panjang (Bahagian 5b). |
 | Saya lupa PIN | Jalankan `supabase.sql` sekali lagi dengan PIN baharu (Bahagian 5b). Setiap telefon akan meminta PIN baharu. |
 | Perubahan saya tidak muncul | Tunggu 1–2 minit, kemudian muat semula. Di telefon, tutup tab dan buka semula. |
 | Projek Supabase tertulis "paused" | Projek percuma berhenti seketika selepas lebih kurang seminggu tidak digunakan. Log masuk ke Supabase dan klik **Restore project**. |
@@ -551,6 +548,7 @@ The publishable key is meant to be public, so it's safe to put in your page.
 | Bottom line says **"Tiada sambungan"** ("No connection") | 1) Check the two codes in 5d are inside the quotes, with nothing extra. 2) Run `supabase.sql` again in Supabase (Part 5b). It gives the app permission to read the ticks. 3) Check the Supabase project isn't paused. |
 | Bottom line says **"Tidak dapat disimpan ke awan"** ("Couldn't save to the cloud") | Run `supabase.sql` again (Part 5b). Make sure your PIN is in it. |
 | It says **"PIN salah"** but I'm sure the PIN is right | The family name at the bottom of `supabase.sql` must be exactly the same as `FAMILY` in `index.html`. Fix it, then run `supabase.sql` again. |
+| It says **"Terlalu banyak cubaan PIN salah"** ("Too many wrong PIN attempts") | There were 10 wrong PINs within 15 minutes, so the PIN is locked for a while for safety. Wait 15 minutes and try again with the right PIN. If this keeps happening when nobody in the family typed it wrong, someone outside may be guessing. Change to a longer PIN (Part 5b). |
 | I forgot the PIN | Run `supabase.sql` again with a new PIN (Part 5b). Every phone will ask for the new PIN. |
 | Changes I made don't show | Wait 1–2 minutes, then refresh. On a phone, close the tab and open it again. |
 | Supabase project says "paused" | Free projects pause after about a week with no use. Sign in to Supabase and click **Restore project**. |
@@ -566,7 +564,7 @@ The publishable key is meant to be public, so it's safe to put in your page.
 | Sesiapa yang ada alamat aplikasi anda | ✅ **melihat** carta · 🔒 **tidak boleh** menanda atau membuang tanda tanpa PIN |
 | Seseorang yang membaca kod anda di GitHub | 🔒 **tidak boleh** menjumpai PIN. Ia hanya disimpan, dalam bentuk yang dikacau (scrambled), di dalam Supabase |
 | Seseorang yang cuba menukar tanda, nama atau gambar tanpa PIN | 🔒 **ditolak** oleh Supabase |
-| Seseorang yang cuba meneka PIN | 🐢 setiap tekaan salah diperlahankan, jadi PIN 6 nombor mengambil masa terlalu lama untuk diteka |
+| Seseorang yang cuba meneka PIN | 🐢 setiap tekaan salah diperlahankan, dan selepas **10 PIN salah dalam 15 minit**, semua cubaan PIN untuk keluarga anda dikunci selama 15 minit. PIN 6 nombor akan mengambil masa bertahun-tahun untuk diteka |
 | Pengguna GitHub lain | ✅ boleh melihat dan menyalin kod anda · 🔒 **tidak boleh** mengubah halaman anda |
 
 Foto yang dimuat naik dengan **Muat naik foto** dikecilkan, tetapi sesiapa yang ada alamat boleh melihatnya, sama seperti carta yang lain.
@@ -580,7 +578,7 @@ Carta boleh *dilihat* oleh sesiapa yang ada alamat, jadi kongsi alamat hanya den
 | Anyone with your app's address | ✅ **look** at the chart · 🔒 **cannot** tick or untick without the PIN |
 | Someone who reads your code on GitHub | 🔒 **cannot** find the PIN. It's only kept, scrambled, inside Supabase |
 | Someone trying to change ticks, names or pictures without the PIN | 🔒 **refused** by Supabase |
-| Someone guessing PINs | 🐢 each wrong guess is slowed down, so a 6-number PIN would take far too long to guess |
+| Someone guessing PINs | 🐢 each wrong guess is slowed down, and after **10 wrong PINs in 15 minutes** all PIN attempts for your family are locked for 15 minutes. A 6-number PIN would take years to guess |
 | Other GitHub users | ✅ can look at and copy your code · 🔒 **cannot** change your page |
 
 Photos uploaded with **Muat naik foto** are shrunk to a small picture, but anyone with the address can see them, like the rest of the chart.
