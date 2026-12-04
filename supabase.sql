@@ -30,6 +30,7 @@ create table if not exists private.family_pins (
   family text primary key,
   pin_hash text not null
 );
+alter table private.family_pins enable row level security;  -- extra lock: no policies, so only the PIN functions can read it
 
 -- 3. Check a PIN (used when you type the PIN in the app)
 create or replace function public.check_pin(p_family text, p_pin text)
