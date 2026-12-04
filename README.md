@@ -145,7 +145,14 @@ If you want the ticks to be **the same on every phone**, do Part 5.
    - Change `123456` to **your own secret PIN** (at least 6 numbers). Don't use your bank PIN!
    - Keep the small quote marks `' '` around both.
 5. Click the green **Run** button (bottom right).
-6. You should see **"Success. No rows returned"**. ✅
+6. **Supabase may show a warning box.** This is normal. It may say:
+   - *"This query includes destructive operations"*: this only removes old rules that would let **anyone** tick.
+     **Your ticks are not deleted.**
+   - *"This query creates a table without enabling Row Level Security"*: choose the option to
+     **enable Row Level Security**. It adds an extra lock, and the file already does this too.
+
+   Then run it.
+7. You should see **"Success. No rows returned"**. ✅
    (It's safe to click Run again if you're not sure it worked.)
 
 🔒 **What the PIN does:** anyone with your app's address can **look** at the chart,
@@ -180,6 +187,13 @@ The publishable key is meant to be public, so it's safe to put in your page.
 - ✅ **"Disegerakkan ✓ semua peranti melihat tanda yang sama"**: it's working. Ticks are now shared on every phone.
 - ❌ **"Tiada sambungan…"**: see the problems section below.
 
+**How to check the PIN works:**
+
+1. Tap any box. A box saying **"PIN keluarga"** should pop up.
+2. Type a **wrong** PIN and tap **Masuk**. It should say **"PIN salah. Cuba lagi."** 🔒
+3. Type your **real** PIN. The box closes, the tick appears, and confetti falls. 🎉
+4. Open the app on a second phone. The same tick shows there too (within about 20 seconds).
+
 ---
 
 ## Using the app every day
@@ -193,6 +207,18 @@ The publishable key is meant to be public, so it's safe to put in your page.
 
 ---
 
+## Changing things later
+
+| I want to… | How |
+|---|---|
+| Change the subjects or names | On GitHub, open `index.html`, click the pencil ✏️, change the words in the settings box at the top (Part 3), then **Commit changes**. The app updates in 1–2 minutes. |
+| Change the PIN | Run `supabase.sql` again in Supabase with a new PIN on the last line (Part 5b). Every phone will ask for the new PIN. |
+| Stop one phone or tablet from ticking | In the app, tap **"Kunci peranti ini"** at the very bottom. That device will need the PIN again to tick. |
+| Start the next holiday fresh | Nothing to do. Every week starts empty, and old weeks are kept. |
+| Keep the free Supabase project awake | Free projects pause after about **7 days with no use**. Ticking every few days keeps it awake. If it pauses, sign in to Supabase and click **Restore project**. |
+
+---
+
 ## Something's wrong?
 
 | What you see | What to do |
@@ -200,13 +226,23 @@ The publishable key is meant to be public, so it's safe to put in your page.
 | Settings → Pages says I need to upgrade | Your copy is private. Go to **Settings → General**, scroll to the bottom, click **Change visibility → Make public**, then try Part 4 again. |
 | The page shows "404" | Wait 2 more minutes and refresh. Check that the address ends with `/jadual-cuti/`. |
 | The page is blank, or names show as "Anak 1" | A quote mark `"` or comma `,` is probably missing in the settings. Open `index.html`, compare it carefully with the example in Part 3, fix it and commit again. |
-| Bottom line says **"Tiada sambungan"** | 1) Check the two codes in 5d are inside the quotes, with nothing extra. 2) Run `supabase.sql` again in Supabase (Part 5b). Its last line gives the app permission to save. |
+| Bottom line says **"Tiada sambungan"** | 1) Check the two codes in 5d are inside the quotes, with nothing extra. 2) Run `supabase.sql` again in Supabase (Part 5b). It gives the app permission to read the ticks. 3) Check the Supabase project isn't paused. |
 | Bottom line says **"Tidak dapat disimpan ke awan"** | Run `supabase.sql` again (Part 5b). Make sure your PIN is in it. |
 | It says **"PIN salah"** but I'm sure the PIN is right | The family name at the bottom of `supabase.sql` must be exactly the same as `FAMILY` in `index.html`. Fix it, then run `supabase.sql` again. |
 | I forgot the PIN | Run `supabase.sql` again with a new PIN (Part 5b). Every phone will ask for the new PIN. |
 | Changes I made don't show | Wait 1–2 minutes, then refresh. On a phone, close the tab and open it again. |
 | Supabase project says "paused" | Free projects pause after about a week with no use. Sign in to Supabase and click **Restore project**. |
 
-**Is my data safe?** Only you can change your copy on GitHub. Other people can only *look* at it.
-With Supabase and a PIN, only people who know the PIN can change the ticks. Anyone with the address can still *see* them,
-so share the address only with people you're happy to have looking.
+---
+
+## Is my data safe?
+
+| Who | Can they… |
+|---|---|
+| Anyone with your app's address | ✅ **look** at the chart · 🔒 **cannot** tick or untick without the PIN |
+| Someone who reads your code on GitHub | 🔒 **cannot** find the PIN. It's only kept, scrambled, inside Supabase |
+| Someone trying to change ticks without the app | 🔒 **refused** by Supabase |
+| Someone guessing PINs | 🐢 each wrong guess is slowed down, so a 6-number PIN would take far too long to guess |
+| Other GitHub users | ✅ can look at and copy your code · 🔒 **cannot** change your page |
+
+The chart can be *seen* by anyone with the address, so share the address only with people you're happy to have looking.
