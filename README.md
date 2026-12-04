@@ -592,9 +592,10 @@ The chart can be *seen* by anyone with the address, so share the address only wi
 
 ## ☕ Belanja kopi
 
-Aplikasi ini percuma untuk semua ibu bapa. Jika ia membantu keluarga anda dan anda ingin berterima kasih,
-anda boleh belanja kopi pembuatnya. Imbas dengan mana-mana aplikasi bank atau e-dompet (DuitNow). Jumlah ikut suka hati anda.
-Tidak wajib langsung. Berkongsi aplikasi ini dengan ibu bapa lain pun sudah cukup bermakna. Terima kasih! 🙏
+Aplikasi ini percuma untuk semua ibu bapa. Jika ia membantu keluarga anda, boleh belanja kopi pembuatnya
+dengan imbas QR di bawah guna mana-mana aplikasi bank atau e-dompet (DuitNow).
+
+Seikhlas hati ye tiada paksaan. Atau dengan doa pun dah lebih dari cukup ☺️
 
 <img src="img/belanja-kopi.png" width="240" alt="Kod QR DuitNow untuk belanja kopi">
 
@@ -603,6 +604,6 @@ Tidak wajib langsung. Berkongsi aplikasi ini dengan ibu bapa lain pun sudah cuku
 
 This app is free for every parent. If it helps your family and you'd like to say thanks,
 you can buy the maker a coffee. Scan with any Malaysian banking app or e-wallet (DuitNow), any amount you like.
-It's completely optional. Sharing the app with other parents means a lot too. Thank you! 🙏
+Give only what you're happy to give, there's no obligation at all. A kind prayer (doa) is already more than enough ☺️
 
 </details>
