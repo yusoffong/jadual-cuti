@@ -11,6 +11,9 @@ What you'll be able to do:
 - Each child ticks their **night routine** (Al-Quran, hafazan and more) every day.
 - Stars and a progress bar show how well each child is doing this week.
 - Use the arrows to go back to earlier weeks.
+- Works for 1 to 6 children, each with their own colour and a cute cartoon character, or their own photo.
+- Optional: the same ticks on every phone, locked with a **family PIN** so only your family can tick.
+- Change names and pictures, or add a child, **right on the app**. No coding needed after setup.
 
 ---
 
@@ -82,7 +85,7 @@ Whatever you change from now on only changes **your** copy.
    - `name`: your child's name.
    - `type`: `"boy"` or `"girl"`. If there's no photo, the app gives each boy or girl the next cartoon character (see the pictures below).
    - `photo`: change it to `""` (two quote marks with nothing inside) for now, so the cartoon picture is used.
-     (`child1.webp` and `child2.webp` are photos of Furqan and Aisy. To use your own photos, see **Part 3b**.)
+     (`child1.webp` and `child2.webp` are the pictures of Furqan and Aisy from the example. To use your own photos, see **Part 3b**.)
    - `ISNIN` to `JUMAAT`: the subject at **9.00** first, then the subject at **10.00**.
    - `FAMILY`: any short name for your family, **no spaces** (for example `keluarga-ahmad`).
 
@@ -207,7 +210,7 @@ If you want the ticks to be **the same on every phone**, do Part 5.
    (It's safe to click Run again if you're not sure it worked.)
 
 🔒 **What the PIN does:** anyone with your app's address can **look** at the chart,
-but only people who know the PIN can **tick or untick** boxes. The PIN is checked inside Supabase,
+but only people who know the PIN can **tick or untick** boxes, or change the children's names and pictures. The PIN is checked inside Supabase,
 so it is never in your page or on GitHub. To change the PIN later, run this whole step again with a new PIN.
 
 ### 5c. Copy your two Supabase codes
