@@ -32,7 +32,10 @@ window.JADUAL = {
   SUPABASE_URL: "https://uqegyxihzxwohkcxeqmz.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_RXChq5H6M_ZZE9XZJhtTsw__DGd6iDn",
   // Any short name for your family, no spaces. Changing it starts with empty ticks.
-  FAMILY: "keluarga-furqan-aisy"
+  FAMILY: "keluarga-furqan-aisy",
+
+  // "Belanja kopi" QR for the person who made this app. Change to "" to hide it.
+  BELANJA_KOPI: "img/belanja-kopi.png"
 };
 </script>
 <style>
@@ -142,6 +145,11 @@ footer{text-align:center;margin-top:10px}
 .rm{margin-top:8px;color:#c23a64;border-color:#f6c9d8}
 .eadd{width:100%;margin:6px 0 4px;border-style:dashed;color:#6c5bb5;min-height:48px}
 .enote{font-size:13px;color:var(--mute);margin:8px 0 0}
+.kopi{margin:18px auto 0;max-width:420px;background:#fff;border-radius:20px;padding:12px 16px;box-shadow:0 4px 0 var(--line);text-align:center}
+.kopi summary{cursor:pointer;font-weight:700;color:#8a5a2b;min-height:28px;list-style-position:inside}
+.kopi p{font-size:14px;color:var(--mute);margin:8px 0}
+.kopi img{display:block;margin:6px auto;width:240px;max-width:100%;height:auto;border-radius:16px}
+.kopihint a{color:#6c5bb5;font-weight:700}
 .confetti{position:fixed;top:-12px;width:10px;height:14px;border-radius:3px;pointer-events:none;z-index:9;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translate(var(--x),105vh) rotate(720deg);opacity:.6}}
 @media(max-width:720px){.grid2{grid-template-columns:minmax(0,1fr)}.kids{grid-template-columns:minmax(0,1fr)}}
@@ -213,6 +221,12 @@ footer{text-align:center;margin-top:10px}
   <p style="font-weight:800;color:#e2609c;font-size:20px;margin:14px 0 0">Anak Soleh, Anak Hebat ♥</p>
   <p class="status" id="status"></p>
   <button class="lockbtn" id="lockbtn" hidden></button>
+  <details class="kopi" id="kopi" hidden>
+    <summary>☕ Suka aplikasi ini? Belanja kopi pembuatnya</summary>
+    <p>Imbas dengan mana-mana aplikasi bank atau e-dompet (DuitNow). Jumlah ikut suka hati anda. Terima kasih!</p>
+    <img id="kopiimg" alt="Kod QR DuitNow untuk belanja kopi" width="240">
+    <p class="kopihint">Di telefon yang sama? <a id="kopisave" download="belanja-kopi.png">Simpan gambar QR</a>, kemudian pilih gambar itu dalam aplikasi bank anda (Scan → Gallery).</p>
+  </details>
 </footer>
 </div>
 <div class="grass" aria-hidden="true"></div>
@@ -342,6 +356,7 @@ $('pinform').addEventListener('submit',async e=>{
 function lockLabel(){const b=$('lockbtn');b.hidden=!remote;b.textContent=pin?'Kunci peranti ini (lupakan PIN)':'Masukkan PIN keluarga'}
 $('lockbtn').onclick=()=>{if(pin){setPin('');status('Peranti ini dikunci. PIN diperlukan untuk menanda.')}else askPin(null)};
 lockLabel();
+if(CFG.BELANJA_KOPI&&/^img\/[\w.-]+$/.test(CFG.BELANJA_KOPI)){$('kopiimg').src=CFG.BELANJA_KOPI;$('kopisave').href=CFG.BELANJA_KOPI;$('kopi').hidden=false}
 
 /* ---- editor: names, boy/girl, pictures ---- */
 let draft=[],editFocus=null;

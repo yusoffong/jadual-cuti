@@ -160,6 +160,8 @@ Whatever you change from now on only changes **your** copy.
      (`child1.webp` dan `child2.webp` ialah gambar Furqan dan Aisy dari contoh. Untuk guna foto anak anda sendiri, lihat **Bahagian 3b**.)
    - `ISNIN` hingga `JUMAAT`: subjek pukul **9.00** dahulu, kemudian subjek pukul **10.00**.
    - `FAMILY`: apa-apa nama ringkas untuk keluarga anda, **tanpa jarak** (contohnya `keluarga-ahmad`).
+   - `BELANJA_KOPI`: kod QR "belanja kopi" untuk pembuat aplikasi ini, dalam kotak kecil berlipat di bawah sekali aplikasi.
+     Anda boleh kekalkannya untuk menyokong pembuat ☕, atau tukar kepada `""` untuk menyembunyikannya.
 
 5. ⚠️ **Penting:** padamkan isi di dalam tanda petik untuk dua baris Supabase, supaya jadi begini:
 
@@ -216,6 +218,8 @@ jadi menukar susunan baris akan menukar tanda mereka. Untuk tambah anak, sentias
      (`child1.webp` and `child2.webp` are the pictures of Furqan and Aisy from the example. To use your own photos, see **Part 3b**.)
    - `ISNIN` to `JUMAAT`: the subject at **9.00** first, then the subject at **10.00**.
    - `FAMILY`: any short name for your family, **no spaces** (for example `keluarga-ahmad`).
+   - `BELANJA_KOPI`: the "buy me a coffee" QR code for the person who made this app, in a small folded box at the very bottom of the app.
+     You can keep it to support the maker ☕, or change it to `""` to hide it.
 5. ⚠️ **Important:** delete what's inside the quotes for the two Supabase lines, so they look like `SUPABASE_URL: "",` and `SUPABASE_ANON_KEY: "",`.
    (Those belong to someone else's database. You'll add your own in Part 5 if you want it.)
 6. **Keep every quote mark `"`, comma `,` and bracket `[ ] { }` exactly where it was.** One missing comma can stop the page from working.
@@ -581,5 +585,24 @@ Carta boleh *dilihat* oleh sesiapa yang ada alamat, jadi kongsi alamat hanya den
 
 Photos uploaded with **Muat naik foto** are shrunk to a small picture, but anyone with the address can see them, like the rest of the chart.
 The chart can be *seen* by anyone with the address, so share the address only with people you're happy to have looking.
+
+</details>
+
+---
+
+## ☕ Belanja kopi
+
+Aplikasi ini percuma untuk semua ibu bapa. Jika ia membantu keluarga anda dan anda ingin berterima kasih,
+anda boleh belanja kopi pembuatnya. Imbas dengan mana-mana aplikasi bank atau e-dompet (DuitNow). Jumlah ikut suka hati anda.
+Tidak wajib langsung. Berkongsi aplikasi ini dengan ibu bapa lain pun sudah cukup bermakna. Terima kasih! 🙏
+
+<img src="img/belanja-kopi.png" width="240" alt="Kod QR DuitNow untuk belanja kopi">
+
+<details>
+<summary>🇬🇧 English</summary>
+
+This app is free for every parent. If it helps your family and you'd like to say thanks,
+you can buy the maker a coffee. Scan with any Malaysian banking app or e-wallet (DuitNow), any amount you like.
+It's completely optional. Sharing the app with other parents means a lot too. Thank you! 🙏
 
 </details>
