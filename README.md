@@ -1,13 +1,194 @@
-# Jadual Cuti Sekolah
+# Jadual Cuti Sekolah: a tick chart for your children's school holidays
 
-A tick chart for Furqan and Aisy's school holiday timetable.
+A cheerful web page where your children tick off their study sessions and night routine every day.
+It works on any phone, tablet or computer. It's completely free.
 
-## Sync ticks across devices (optional, free)
-1. Create a free project at supabase.com.
-2. Open SQL Editor, paste all of `supabase.sql` and click Run. It is safe to run again.
-   The last line (`grant select, insert, update, delete on public.ticks to anon;`) is needed on new Supabase projects:
-   without it the page shows "Tiada sambungan" and Supabase answers "permission denied for table ticks".
-3. In Project Settings → API, copy the Project URL and the `anon` public key.
-4. Paste both into `SUPABASE_URL` and `SUPABASE_ANON_KEY` near the top of `index.html`, then commit.
+**See it working:** https://yusoffong.github.io/jadual-cuti/
 
-Without Supabase, ticks are saved on each device separately.
+What you'll be able to do:
+
+- Each child ticks their **9.00 and 10.00 study sessions** (Monday to Friday).
+- Each child ticks their **night routine** (Al-Quran, hafazan and more) every day.
+- Stars and a progress bar show how well each child is doing this week.
+- Use the arrows to go back to earlier weeks.
+
+---
+
+## Before you start
+
+**You need:**
+
+- A computer (a phone works too, but a computer is easier for setting up)
+- An email address
+- About **20 minutes**
+
+**You don't need** to know anything about IT or programming. Follow the steps in order and copy what you see.
+
+**Two words you'll see:**
+
+- **GitHub:** a free website that stores files and can show them as a web page. This is where your page will live.
+- **Supabase:** a free website that stores data. It's **optional**. You only need it if you want the ticks to show on *every* phone (see Part 5).
+
+---
+
+## Part 1: Make a free GitHub account (5 minutes)
+
+1. Go to **https://github.com/signup**
+2. Type your **email**, make a **password**, and choose a **username** (for example `ahmadfamily`).
+   Your username becomes part of your web address, so choose something simple.
+3. Solve the small puzzle and click **Create account**.
+4. GitHub emails you a code. Open your email and type the code into GitHub.
+5. If GitHub asks some questions ("What do you plan to use GitHub for?"), you can click **Skip**.
+
+You now have a GitHub account.
+
+---
+
+## Part 2: Make your own copy of this app (1 minute)
+
+1. Make sure you're **signed in** to GitHub.
+2. Go to **https://github.com/yusoffong/jadual-cuti**
+3. Near the top right, click the **Fork** button. ("Fork" means "make my own copy".)
+4. On the next page, leave everything as it is and click the green **Create fork** button.
+
+You now have your own copy at `https://github.com/YOUR-USERNAME/jadual-cuti`.
+Whatever you change from now on only changes **your** copy.
+
+---
+
+## Part 3: Put in your children's names and subjects (5 minutes)
+
+1. In your copy, click the file called **`index.html`** in the list of files.
+2. Click the **pencil icon ✏️** (top right of the file, "Edit this file").
+3. Near the top you'll see a box that starts with `SETTINGS`. It looks like this:
+
+   ```
+   CHILD_1: "Furqan",
+   CHILD_2: "Aisy",
+   ISNIN:  ["Math", "BM"],
+   SELASA: ["BI", "Sains"],
+   RABU:   ["Math", "Sejarah"],
+   KHAMIS: ["BM", "BI"],
+   JUMAAT: ["Sains", "Math"],
+
+   SUPABASE_URL: "https://uqegyxihzxwohkcxeqmz.supabase.co",
+   SUPABASE_ANON_KEY: "sb_publishable_....",
+   FAMILY: "keluarga-furqan-aisy"
+   ```
+
+4. Change **only the words inside the quote marks `" "`**:
+   - `CHILD_1` and `CHILD_2`: your children's names.
+   - `ISNIN` to `JUMAAT`: the subject at **9.00** first, then the subject at **10.00**.
+   - `FAMILY`: any short name for your family, **no spaces** (for example `keluarga-ahmad`).
+
+5. ⚠️ **Important:** delete what's inside the quotes for the two Supabase lines, so they look like this:
+
+   ```
+   SUPABASE_URL: "",
+   SUPABASE_ANON_KEY: "",
+   ```
+
+   (Those belong to someone else's database. You'll add your own in Part 5 if you want it.)
+
+6. **Keep every quote mark `"`, comma `,` and bracket `[ ]` exactly where it was.** One missing comma can stop the page from working.
+7. Click the green **Commit changes…** button (top right), then click **Commit changes** again in the small window.
+   ("Commit" just means "save".)
+
+---
+
+## Part 4: Put it on the internet (3 minutes)
+
+1. In your copy, click **Settings** (at the top. On a small screen it may be hidden under the **⋯** menu).
+2. In the menu on the left, click **Pages**.
+3. Under **Build and deployment → Source**, make sure it says **Deploy from a branch**.
+4. Under **Branch**, change **None** to **main**. Leave the folder as **/ (root)**.
+5. Click **Save**.
+6. Wait **1–2 minutes**, then refresh the page (press F5).
+   A box appears at the top: **"Your site is live at https://YOUR-USERNAME.github.io/jadual-cuti/"**
+
+🎉 **That's your app's address.** Open it on any phone and share it with your family.
+
+**Tip, add it to the phone's home screen so it opens like an app:**
+
+- **iPhone (Safari):** tap the Share button, then **Add to Home Screen**
+- **Android (Chrome):** tap ⋮, then **Add to Home screen**
+
+At this point each phone keeps **its own ticks**. If that's fine for you (for example the children all use one tablet), you're done.
+If you want the ticks to be **the same on every phone**, do Part 5.
+
+---
+
+## Part 5 (optional): Make the ticks the same on every phone (10 minutes)
+
+### 5a. Make a free Supabase account and project
+
+1. Go to **https://supabase.com** and click **Start your project**.
+2. Click **Continue with GitHub** (the easiest way) and allow it.
+3. Click **New project**.
+   - **Name:** `jadual-cuti`
+   - **Database Password:** click **Generate a password**. (You won't need it for this app.)
+   - **Region:** pick the one closest to you (for example *Southeast Asia (Singapore)*)
+4. Click **Create new project** and wait 1–2 minutes until it's ready.
+
+### 5b. Create the place where ticks are saved
+
+1. In the menu on the left, click **SQL Editor** (the icon that looks like `>_`).
+2. Back on GitHub, open the file **`supabase.sql`** in your copy. Select **all** the text in it and copy it (Ctrl+A, then Ctrl+C).
+3. Go back to Supabase, click in the big empty box, and paste (Ctrl+V).
+4. Click the green **Run** button (bottom right).
+5. You should see **"Success. No rows returned"**. ✅
+   (It's safe to click Run again if you're not sure it worked.)
+
+### 5c. Copy your two Supabase codes
+
+1. In Supabase, click **Project Settings** (the ⚙️ gear icon, bottom left), then **API Keys**. (On some screens it's under **Data API**.)
+2. Copy the **Project URL**. It looks like `https://abcdefgh.supabase.co`.
+3. Copy the **Publishable key**. It starts with `sb_publishable_`.
+   (Older projects call it the **anon public** key, and it starts with `eyJ`.)
+
+🔒 **Never** copy the **secret** key (`sb_secret_…`) or the `service_role` key. Those must stay private.
+The publishable key is meant to be public, so it's safe to put in your page.
+
+### 5d. Put the codes into your app
+
+1. On GitHub, open **`index.html`** in your copy again and click the **pencil ✏️**.
+2. Paste the codes **inside the quote marks**:
+
+   ```
+   SUPABASE_URL: "https://abcdefgh.supabase.co",
+   SUPABASE_ANON_KEY: "sb_publishable_xxxxxxxxxxxx",
+   ```
+
+3. Click **Commit changes…** and then **Commit changes**.
+4. Wait 1–2 minutes and open your app's address again.
+
+**How to check it worked:** scroll to the **very bottom** of the app and read the small line there:
+
+- ✅ **"Disegerakkan ✓ semua peranti melihat tanda yang sama"**: it's working. Ticks are now shared on every phone.
+- ❌ **"Tiada sambungan…"**: see the problems section below.
+
+---
+
+## Using the app every day
+
+- Tap a box when a session or routine is **done**. Tap it again to remove the tick.
+- **Rutin malam:** tap the day name (Isnin, Selasa…) to choose the day. Today has a ★.
+- Use **‹ ›** to see earlier or later weeks, and **Minggu ini** to come back to this week.
+- Every new week starts with empty boxes. Old weeks are kept.
+
+---
+
+## Something's wrong?
+
+| What you see | What to do |
+|---|---|
+| Settings → Pages says I need to upgrade | Your copy is private. Go to **Settings → General**, scroll to the bottom, click **Change visibility → Make public**, then try Part 4 again. |
+| The page shows "404" | Wait 2 more minutes and refresh. Check that the address ends with `/jadual-cuti/`. |
+| The page is blank, or names show as "Anak 1" | A quote mark `"` or comma `,` is probably missing in the settings. Open `index.html`, compare it carefully with the example in Part 3, fix it and commit again. |
+| Bottom line says **"Tiada sambungan"** | 1) Check the two codes in 5d are inside the quotes, with nothing extra. 2) Run `supabase.sql` again in Supabase (Part 5b). Its last line gives the app permission to save. |
+| Bottom line says **"Tidak dapat disimpan ke awan"** | Run `supabase.sql` again (Part 5b). |
+| Changes I made don't show | Wait 1–2 minutes, then refresh. On a phone, close the tab and open it again. |
+| Supabase project says "paused" | Free projects pause after about a week with no use. Sign in to Supabase and click **Restore project**. |
+
+**Is my data safe?** Only you can change your copy on GitHub. Other people can only *look* at it.
+The ticks, though, can be changed by anyone who has your app's address, so share the address only with your family.

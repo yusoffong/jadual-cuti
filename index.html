@@ -9,12 +9,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script>
-/* ===== SETTINGS =====
-   Leave SUPABASE_URL empty to save ticks on this device only.
-   Fill both in (see README) so every phone and computer shares the same ticks. */
+/* ===== SETTINGS: the only part you need to change =====
+   Keep the quote marks " " and the commas , exactly as they are.
+   Leave SUPABASE_URL and SUPABASE_ANON_KEY empty ("") to save ticks on each device only. */
 window.JADUAL = {
+  CHILD_1: "Furqan",
+  CHILD_2: "Aisy",
+  // Subjects for each school day: [ 9.00 pagi , 10.00 pagi ]
+  ISNIN:  ["Math", "BM"],
+  SELASA: ["BI", "Sains"],
+  RABU:   ["Math", "Sejarah"],
+  KHAMIS: ["BM", "BI"],
+  JUMAAT: ["Sains", "Math"],
+
+  // Only needed to share ticks between devices (see README, Part 4)
   SUPABASE_URL: "https://uqegyxihzxwohkcxeqmz.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_RXChq5H6M_ZZE9XZJhtTsw__DGd6iDn",
+  // Any short name for your family, no spaces. Changing it starts with empty ticks.
   FAMILY: "keluarga-furqan-aisy"
 };
 </script>
@@ -126,7 +137,7 @@ footer{text-align:center;margin-top:10px}
 <section class="card">
   <h2>Sesi belajar · tandakan setelah selesai</h2>
   <table>
-    <thead><tr><th>Hari</th><th class="t9">9.00 pagi</th><th class="t10">10.00 pagi</th><th class="kF">Furqan</th><th class="kA">Aisy</th></tr></thead>
+    <thead><tr><th>Hari</th><th class="t9">9.00 pagi</th><th class="t10">10.00 pagi</th><th class="kF" id="h1"></th><th class="kA" id="h2"></th></tr></thead>
     <tbody id="study"></tbody>
   </table>
   <p class="wknd">Sabtu &amp; Ahad: rehat &amp; aktiviti bersama keluarga ♥</p>
@@ -135,7 +146,7 @@ footer{text-align:center;margin-top:10px}
 <section class="card night">
   <h2><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M21 4a12 12 0 1 0 7 19A10 10 0 0 1 21 4z" fill="#ffd54a"/></svg>Rutin malam setiap hari</h2>
   <div class="dtabs" role="tablist" aria-label="Pilih hari" id="dtabs"></div>
-  <div class="rhead"><span></span><span>Furqan</span><span>Aisy</span></div>
+  <div class="rhead"><span></span><span id="r1"></span><span id="r2"></span></div>
   <div id="routine"></div>
 </section>
 
@@ -166,10 +177,10 @@ footer{text-align:center;margin-top:10px}
 <script>
 {
 const CFG=window.JADUAL||{};
-const KIDS=[['F','Furqan'],['A','Aisy']];
+const KIDS=[['F',CFG.CHILD_1||'Anak 1'],['A',CFG.CHILD_2||'Anak 2']];
 const DAYS=['Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu','Ahad'];
 const DCOL=['#ffc6dd','#bfe0ff','#d6f2a6','#e0d0fb','#b8f0df','#ffe69a','#ffd2ad'];
-const PLAN=[['Math','BM'],['BI','Sains'],['Math','Sejarah'],['BM','BI'],['Sains','Math']];
+const PLAN=['ISNIN','SELASA','RABU','KHAMIS','JUMAAT'].map(d=>Array.isArray(CFG[d])?CFG[d]:['','']);
 const ROUT=[['Selepas Maghrib','Baca Al-Quran'],['Seterusnya hafazan','2–3 ayat atau ikut kemampuan'],['15–20 minit','Ulang hafazan lama'],['Sebelum tidur','Bacaan santai']];
 const GOALS=[['Math','#bfe0ff','Kuasai asas & latihan penyelesaian masalah.'],['BM','#ffc6dd','Tatabahasa, pemahaman & karangan.'],['BI','#d6f2a6','Vocabulary, grammar & comprehension.'],['Sains','#e0d0fb','Faham konsep & istilah.'],['Sejarah','#d6f2a6','Ingat fakta & susunan peristiwa.'],['Al-Quran','#ffd2a0','Lancar bacaan & tambah hafazan.']];
 const MON=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
@@ -179,6 +190,8 @@ const FACE={
 const STAR=on=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z" fill="${on?'#ffc21a':'#e6ebf3'}" stroke="${on?'#e0a000':'#d5dce8'}" stroke-width="1"/></svg>`;
 
 const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+KIDS.forEach(([c,n],i)=>{$('h'+(i+1)).textContent=n;$('r'+(i+1)).textContent=n});
 const pad=n=>String(n).padStart(2,'0');
 const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const monday=d=>{const m=new Date(d.getFullYear(),d.getMonth(),d.getDate());m.setDate(m.getDate()-(m.getDay()+6)%7);return m};
@@ -219,18 +232,18 @@ function render(){
     let s=0,r=0;for(let d=0;d<5;d++)if(has('s|'+d+'-'+c))s++;
     for(let d=0;d<7;d++)for(let i=0;i<4;i++)if(has('r|'+d+'-'+i+'-'+c))r++;
     const pct=Math.round((s/5+r/28)*50),st=Math.round(pct/20);
-    return `<div class="kid ${c}">${FACE[c]}<div><h3>${n}</h3>
+    return `<div class="kid ${c}">${FACE[c]}<div><h3>${esc(n)}</h3>
     <div class="stars" role="img" aria-label="${st} daripada 5 bintang">${[0,1,2,3,4].map(i=>STAR(i<st)).join('')}</div>
     <div class="meter"><i style="width:${pct}%"></i></div>
     <small><span>Belajar ${s}/5</span><span>Rutin malam ${r}/28</span><b>${pct}%</b></small></div></div>`}).join('');
   const td=isThis?todayIdx:-1;
   $('study').innerHTML=PLAN.map((p,d)=>`<tr class="${d===td?'today':''}"><td><span class="day" style="background:${DCOL[d]}">${DAYS[d]}</span></td>
-    <td>${p[0]}<span class="time">45 minit</span></td><td>${p[1]}<span class="time">45 minit</span></td>
-    ${KIDS.map(([c,n])=>`<td><button class="tick ${c}" data-k="s|${d}-${c}" aria-pressed="${has('s|'+d+'-'+c)}" aria-label="${n} ${DAYS[d]}"></button></td>`).join('')}</tr>`).join('');
+    <td>${esc(p[0])}<span class="time">45 minit</span></td><td>${esc(p[1])}<span class="time">45 minit</span></td>
+    ${KIDS.map(([c,n])=>`<td><button class="tick ${c}" data-k="s|${d}-${c}" aria-pressed="${has('s|'+d+'-'+c)}" aria-label="${esc(n)} ${DAYS[d]}"></button></td>`).join('')}</tr>`).join('');
   $('dtabs').innerHTML=DAYS.map((n,d)=>`<button class="dtab" role="tab" data-d="${d}" aria-selected="${d===rday}">${n}${d===td?' ★':''}</button>`).join('');
   const sel=$('dtabs').querySelector('[aria-selected=true]');if(sel)$('dtabs').scrollLeft=sel.offsetLeft-$('dtabs').offsetLeft-20;
   $('routine').innerHTML=ROUT.map(([a,b],i)=>`<div class="ritem"><p>${a}<span>${b}</span></p>
-    ${KIDS.map(([c,n])=>{const k='r|'+rday+'-'+i+'-'+c;return `<button class="tick ${c}" data-k="${k}" aria-pressed="${has(k)}" aria-label="${n}: ${a}, ${DAYS[rday]}"></button>`}).join('')}</div>`).join('');
+    ${KIDS.map(([c,n])=>{const k='r|'+rday+'-'+i+'-'+c;return `<button class="tick ${c}" data-k="${k}" aria-pressed="${has(k)}" aria-label="${esc(n)}: ${a}, ${DAYS[rday]}"></button>`}).join('')}</div>`).join('');
 }
 $('goals').innerHTML=GOALS.map(([n,c,t])=>`<div class="goal"><span class="pill" style="background:${c}">${n}</span><span>${t}</span></div>`).join('');
 
