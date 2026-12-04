@@ -63,8 +63,10 @@ Whatever you change from now on only changes **your** copy.
 3. Near the top you'll see a box that starts with `SETTINGS`. It looks like this:
 
    ```
-   CHILD_1: "Furqan",
-   CHILD_2: "Aisy",
+   CHILDREN: [
+     { name: "Furqan", type: "boy",  photo: "img/child1.webp" },
+     { name: "Aisy",   type: "girl", photo: "img/child2.webp" },
+   ],
    ISNIN:  ["Math", "BM"],
    SELASA: ["BI", "Sains"],
    RABU:   ["Math", "Sejarah"],
@@ -77,7 +79,10 @@ Whatever you change from now on only changes **your** copy.
    ```
 
 4. Change **only the words inside the quote marks `" "`**:
-   - `CHILD_1` and `CHILD_2`: your children's names.
+   - `name`: your child's name.
+   - `type`: `"boy"` or `"girl"`. If there's no photo, this picks the cartoon boy 👦 or cartoon girl 👧 picture.
+   - `photo`: change it to `""` (two quote marks with nothing inside) for now, so the cartoon picture is used.
+     (`child1.webp` and `child2.webp` are photos of Furqan and Aisy. To use your own photos, see **Part 3b**.)
    - `ISNIN` to `JUMAAT`: the subject at **9.00** first, then the subject at **10.00**.
    - `FAMILY`: any short name for your family, **no spaces** (for example `keluarga-ahmad`).
 
@@ -90,9 +95,44 @@ Whatever you change from now on only changes **your** copy.
 
    (Those belong to someone else's database. You'll add your own in Part 5 if you want it.)
 
-6. **Keep every quote mark `"`, comma `,` and bracket `[ ]` exactly where it was.** One missing comma can stop the page from working.
+6. **Keep every quote mark `"`, comma `,` and bracket `[ ] { }` exactly where it was.** One missing comma can stop the page from working.
 7. Click the green **Commit changes…** button (top right), then click **Commit changes** again in the small window.
    ("Commit" just means "save".)
+
+**Example: three children, no photos yet**
+
+```
+  CHILDREN: [
+    { name: "Ali",    type: "boy",  photo: "" },
+    { name: "Aminah", type: "girl", photo: "" },
+    { name: "Hassan", type: "boy",  photo: "" },
+  ],
+```
+
+**To add another child:** copy one whole line (from `{` to `},`), paste it underneath, then change the name and type.
+Each child gets their own colour automatically: 1st blue, 2nd pink, 3rd green, 4th purple, 5th orange, 6th teal.
+Up to 4 children fit nicely on a phone.
+
+**To remove a child:** delete their whole line.
+⚠️ Don't change the **order** of children after they've started ticking. Ticks are saved by position (1st child, 2nd child…),
+so swapping lines would swap their ticks. To add a child, always add them at the **bottom**.
+
+### Part 3b (optional): Use your own photo for each child
+
+1. Get a **square** photo or picture of each child (a face close-up works best). JPG, PNG or WEBP is fine.
+   Rename it on your computer to something simple with no spaces, for example `ali.jpg`.
+2. On GitHub, open your copy and click the **img** folder.
+3. Click **Add file → Upload files**, drag your photos in, then click **Commit changes**.
+4. Open `index.html` again (pencil ✏️) and put the file name in `photo`, with `img/` in front:
+
+   ```
+   { name: "Ali", type: "boy", photo: "img/ali.jpg" },
+   ```
+
+5. Click **Commit changes**. In 1–2 minutes the photo appears in a circle on the app.
+
+💡 If the photo name is spelled wrong (capital letters matter: `Ali.jpg` is not `ali.jpg`), the app shows the cartoon boy or girl instead,
+so you'll know to check the spelling.
 
 ---
 
@@ -212,6 +252,8 @@ The publishable key is meant to be public, so it's safe to put in your page.
 | I want to… | How |
 |---|---|
 | Change the subjects or names | On GitHub, open `index.html`, click the pencil ✏️, change the words in the settings box at the top (Part 3), then **Commit changes**. The app updates in 1–2 minutes. |
+| Add a child | Add a new line at the **bottom** of `CHILDREN` (Part 3). They get their own colour and tick boxes. |
+| Change a child's picture | Upload a photo to the `img` folder and put its name in `photo` (Part 3b). |
 | Change the PIN | Run `supabase.sql` again in Supabase with a new PIN on the last line (Part 5b). Every phone will ask for the new PIN. |
 | Stop one phone or tablet from ticking | In the app, tap **"Kunci peranti ini"** at the very bottom. That device will need the PIN again to tick. |
 | Start the next holiday fresh | Nothing to do. Every week starts empty, and old weeks are kept. |
@@ -225,6 +267,7 @@ The publishable key is meant to be public, so it's safe to put in your page.
 |---|---|
 | Settings → Pages says I need to upgrade | Your copy is private. Go to **Settings → General**, scroll to the bottom, click **Change visibility → Make public**, then try Part 4 again. |
 | The page shows "404" | Wait 2 more minutes and refresh. Check that the address ends with `/jadual-cuti/`. |
+| A child shows a cartoon instead of their photo | The photo name in `photo` doesn't exactly match the file in the `img` folder. Check spelling, capital letters and the `img/` in front. |
 | The page is blank, or names show as "Anak 1" | A quote mark `"` or comma `,` is probably missing in the settings. Open `index.html`, compare it carefully with the example in Part 3, fix it and commit again. |
 | Bottom line says **"Tiada sambungan"** | 1) Check the two codes in 5d are inside the quotes, with nothing extra. 2) Run `supabase.sql` again in Supabase (Part 5b). It gives the app permission to read the ticks. 3) Check the Supabase project isn't paused. |
 | Bottom line says **"Tidak dapat disimpan ke awan"** | Run `supabase.sql` again (Part 5b). Make sure your PIN is in it. |

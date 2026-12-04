@@ -13,8 +13,13 @@
    Keep the quote marks " " and the commas , exactly as they are.
    Leave SUPABASE_URL and SUPABASE_ANON_KEY empty ("") to save ticks on each device only. */
 window.JADUAL = {
-  CHILD_1: "Furqan",
-  CHILD_2: "Aisy",
+  // Your children, one per line. type is "boy" or "girl".
+  // photo is a picture in the img folder. Leave it "" to use a cartoon boy or girl.
+  // To add a child, copy a line, change it, and keep the comma at the end.
+  CHILDREN: [
+    { name: "Furqan", type: "boy",  photo: "img/child1.webp" },
+    { name: "Aisy",   type: "girl", photo: "img/child2.webp" },
+  ],
   // Subjects for each school day: [ 9.00 pagi , 10.00 pagi ]
   ISNIN:  ["Math", "BM"],
   SELASA: ["BI", "Sains"],
@@ -55,18 +60,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav{min-height:44px;border-radius:16px;border:0;background:#fff;font-weight:700;padding:0 16px;box-shadow:0 4px 0 var(--line)}
 .nav:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 :focus-visible{outline:3px solid #6c5bb5;outline-offset:3px}
-.kids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-bottom:20px}
 .kid{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;border-radius:26px;padding:14px 18px;background:#fff;box-shadow:0 6px 0 var(--line),0 16px 36px #3a7bbf1f}
-.kid.F{background:linear-gradient(135deg,#fff,#e5f1ff)}.kid.A{background:linear-gradient(135deg,#fff,#ffe8f3)}
-.kid h3{margin:0;font-size:26px;line-height:1.1}.kid.F h3{color:var(--f)}.kid.A h3{color:var(--a)}
+.kid{background:linear-gradient(135deg,#fff,var(--s))}
+.ava{width:84px;height:84px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 4px 12px #3a7bbf33;background:#fff}
+.kid .ava{border-color:var(--l)}
+.kid h3{margin:0;font-size:26px;line-height:1.1}.kid h3{color:var(--c)}
 .stars{display:flex;gap:2px;margin:2px 0 4px}.stars svg{width:22px;height:22px}
 .meter{height:16px;background:#eef2f8;border-radius:9px;overflow:hidden;margin:2px 0 6px}
 .meter i{display:block;height:100%;border-radius:9px;transition:width .5s cubic-bezier(.3,1.5,.6,1)}
-.F .meter i{background:linear-gradient(90deg,#8cc4ff,var(--f))}.A .meter i{background:linear-gradient(90deg,#ffb3d4,var(--a))}
+.meter i{background:linear-gradient(90deg,var(--l),var(--c))}
 .kid small{color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.scroll{overflow-x:auto}
 table{width:100%;border-collapse:separate;border-spacing:0 8px}
 th{font-size:15px;font-weight:800;text-align:center;padding:6px;border-radius:12px}
-th.t9{background:#fff1a8}th.t10{background:#d8f3b0}th.kF{background:var(--fs);color:var(--f)}th.kA{background:var(--as);color:var(--a)}
+th.t9{background:#fff1a8}th.t10{background:#d8f3b0}th.k{background:var(--s);color:var(--c)}
 th:first-child{text-align:start;background:#ffd6e7}
 td{padding:6px;text-align:center;font-size:20px;font-weight:600;border-bottom:2px dashed #eef2f8}
 td:first-child{text-align:start}
@@ -74,7 +82,7 @@ td:first-child{text-align:start}
 tr.today td{background:#fff8d4;border-bottom-color:transparent}
 tr.today td:first-child{border-radius:16px 0 0 16px}tr.today td:last-child{border-radius:0 16px 16px 0}
 .tick{width:50px;height:50px;border-radius:16px;border:3px solid currentColor;background:#fff;display:inline-grid;place-items:center;transition:transform .2s cubic-bezier(.3,1.8,.6,1)}
-.tick.F{color:var(--f)}.tick.A{color:var(--a)}
+.tick{color:var(--c)}
 .tick[aria-pressed=true]{background:currentColor;transform:rotate(-4deg)}
 .tick[aria-pressed=true]::after{content:"";width:22px;height:12px;border:solid #fff;border-width:0 0 5px 5px;transform:translateY(-3px) rotate(-45deg)}
 .tick:active{transform:scale(.85)}
@@ -83,11 +91,11 @@ tr.today td:first-child{border-radius:16px 0 0 16px}tr.today td:last-child{borde
 .night::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffe98a 1.2px,transparent 1.8px);background-size:70px 60px,110px 90px;background-position:10px 20px,40px 5px;opacity:.5;pointer-events:none}
 .night>*{position:relative}
 .night h2{display:flex;gap:10px;align-items:center}.night h2 svg{width:30px;height:30px;flex:none}
-.night .tick:not([aria-pressed=true]){background:transparent}.night .tick.F{color:#8cc4ff}.night .tick.A{color:#ff9fcb}
+.night .tick:not([aria-pressed=true]){background:transparent}.night .tick{color:var(--l)}
 .dtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:6px;scrollbar-width:none}
 .dtab{flex:none;min-height:44px;padding:0 14px;border-radius:14px;border:2px solid #5a5fb0;background:transparent;color:#fff;font-weight:700}
 .dtab[aria-selected=true]{background:var(--sun);color:#1d2a52;border-color:var(--sun)}
-.rhead,.ritem{display:grid;grid-template-columns:minmax(0,1fr) 60px 60px;gap:8px;align-items:center}
+.rhead,.ritem{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--n,2),60px);gap:8px;align-items:center}
 .rhead{font-size:14px;color:#c3cbf0;text-align:center;font-weight:700}
 .ritem{padding:9px 0;border-top:1px solid #ffffff22}
 .ritem p{margin:0;font-weight:700;line-height:1.3}.ritem p span{display:block;font-weight:500;font-size:15px;color:#d0d6f5}
@@ -115,7 +123,8 @@ footer{text-align:center;margin-top:10px}
 .confetti{position:fixed;top:-12px;width:10px;height:14px;border-radius:3px;pointer-events:none;z-index:9;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translate(var(--x),105vh) rotate(720deg);opacity:.6}}
 @media(max-width:720px){.grid2{grid-template-columns:minmax(0,1fr)}.kids{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){td{font-size:16px;padding:4px 2px}.day{padding:2px 10px}.tick{width:44px;height:44px}th{font-size:13px;padding:4px 2px}.kid{grid-template-columns:64px minmax(0,1fr)}.sun{width:56px;height:56px}}
+@media(max-width:600px){td{font-size:16px;padding:4px 2px}.day{padding:2px 10px}.tick{width:44px;height:44px}th{font-size:13px;padding:4px 2px}.kid{grid-template-columns:64px minmax(0,1fr)}.ava{width:64px;height:64px}.rhead,.ritem{grid-template-columns:minmax(0,1fr) repeat(var(--n,2),48px);gap:6px}.sun{width:56px;height:56px}}
+@media(max-width:600px){.many .time{display:none}.many td .tick{width:40px;height:40px;border-radius:13px}.many td{font-size:15px;padding:4px 1px}.many th{padding:4px 1px}.many .day{padding:2px 8px}}
 @media(prefers-reduced-motion:reduce){.cloud,.confetti{animation:none}.confetti{display:none}.tick,.meter i{transition:none}}
 </style>
 </head>
@@ -146,17 +155,17 @@ footer{text-align:center;margin-top:10px}
 
 <section class="card">
   <h2>Sesi belajar · tandakan setelah selesai</h2>
-  <table>
-    <thead><tr><th>Hari</th><th class="t9">9.00 pagi</th><th class="t10">10.00 pagi</th><th class="kF" id="h1"></th><th class="kA" id="h2"></th></tr></thead>
+  <div class="scroll"><table>
+    <thead><tr id="thead"><th>Hari</th><th class="t9">9.00 pagi</th><th class="t10">10.00 pagi</th></tr></thead>
     <tbody id="study"></tbody>
-  </table>
+  </table></div>
   <p class="wknd">Sabtu &amp; Ahad: rehat &amp; aktiviti bersama keluarga ♥</p>
 </section>
 
 <section class="card night">
   <h2><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M21 4a12 12 0 1 0 7 19A10 10 0 0 1 21 4z" fill="#ffd54a"/></svg>Rutin malam setiap hari</h2>
   <div class="dtabs" role="tablist" aria-label="Pilih hari" id="dtabs"></div>
-  <div class="rhead"><span></span><span id="r1"></span><span id="r2"></span></div>
+  <div class="rhead" id="rhead"></div>
   <div id="routine"></div>
 </section>
 
@@ -197,21 +206,26 @@ footer{text-align:center;margin-top:10px}
 <script>
 {
 const CFG=window.JADUAL||{};
-const KIDS=[['F',CFG.CHILD_1||'Anak 1'],['A',CFG.CHILD_2||'Anak 2']];
+const COLS=[['#3f8fe0','#e5f1ff','#8cc4ff'],['#e2609c','#ffe8f3','#ff9fcb'],['#3e9b4f','#e3f6dc','#9be08a'],['#7b5cd6','#efe8fe','#c3aaff'],['#e07a1f','#ffeedd','#ffbf80'],['#1f9e9a','#dcf6f4','#7fe0dc']];
+const LIST=Array.isArray(CFG.CHILDREN)&&CFG.CHILDREN.length?CFG.CHILDREN
+  :[{name:CFG.CHILD_1||'Anak 1',type:'boy'},{name:CFG.CHILD_2||'Anak 2',type:'girl'}];
+// codes F and A keep ticks saved before more children could be added
+const KIDS=LIST.map((x,i)=>{const t=x&&/^(girl|perempuan|p)$/i.test(x.type||'')?'girl':'boy',col=COLS[i%COLS.length];
+  return [i===0?'F':i===1?'A':'C'+(i+1),(x&&x.name)||'Anak '+(i+1),(x&&x.photo)||'img/'+t+'.svg','img/'+t+'.svg',`--c:${col[0]};--s:${col[1]};--l:${col[2]}`]});
 const DAYS=['Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu','Ahad'];
 const DCOL=['#ffc6dd','#bfe0ff','#d6f2a6','#e0d0fb','#b8f0df','#ffe69a','#ffd2ad'];
 const PLAN=['ISNIN','SELASA','RABU','KHAMIS','JUMAAT'].map(d=>Array.isArray(CFG[d])?CFG[d]:['','']);
 const ROUT=[['Selepas Maghrib','Baca Al-Quran'],['Seterusnya hafazan','2–3 ayat atau ikut kemampuan'],['15–20 minit','Ulang hafazan lama'],['Sebelum tidur','Bacaan santai']];
 const GOALS=[['Math','#bfe0ff','Kuasai asas & latihan penyelesaian masalah.'],['BM','#ffc6dd','Tatabahasa, pemahaman & karangan.'],['BI','#d6f2a6','Vocabulary, grammar & comprehension.'],['Sains','#e0d0fb','Faham konsep & istilah.'],['Sejarah','#d6f2a6','Ingat fakta & susunan peristiwa.'],['Al-Quran','#ffd2a0','Lancar bacaan & tambah hafazan.']];
 const MON=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
-const FACE={
-  F:'<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#cfe6ff"/><path d="M14 80c2-16 12-22 26-22s24 6 26 22z" fill="#2f4a9a"/><circle cx="40" cy="38" r="20" fill="#ffd9bd"/><path d="M19 36c0-14 9-20 21-20s22 6 21 20c-4-6-10-9-16-9-2 3-8 6-15 5-4 0-8 2-11 4z" fill="#5a3418"/><circle cx="33" cy="40" r="3" fill="#2a1a10"/><circle cx="47" cy="40" r="3" fill="#2a1a10"/><path d="M33 48q7 6 14 0" stroke="#c0392b" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="28" cy="46" r="3" fill="#ffadad" opacity=".7"/><circle cx="52" cy="46" r="3" fill="#ffadad" opacity=".7"/></svg>',
-  A:'<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#ffd9ea"/><path d="M16 74c-2-20 0-40 6-48 4-8 32-8 36 0 6 8 8 28 6 48z" fill="#4a2a17"/><path d="M14 80c2-16 12-22 26-22s24 6 26 22z" fill="#ff8cbf"/><circle cx="40" cy="38" r="19" fill="#ffe0c8"/><path d="M21 36c1-12 9-18 19-18s18 6 19 18c-6-7-14-10-19-10s-13 3-19 10z" fill="#4a2a17"/><path d="M52 18l10-6v14z M52 18l-4-9 12 3z" fill="#ff5fa2"/><circle cx="54" cy="19" r="3" fill="#ff3d8b"/><circle cx="33" cy="40" r="3" fill="#2a1a10"/><circle cx="47" cy="40" r="3" fill="#2a1a10"/><path d="M34 48q6 5 12 0" stroke="#d64a7a" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="28" cy="46" r="3" fill="#ff9fb8" opacity=".8"/><circle cx="52" cy="46" r="3" fill="#ff9fb8" opacity=".8"/></svg>'};
 const STAR=on=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z" fill="${on?'#ffc21a':'#e6ebf3'}" stroke="${on?'#e0a000':'#d5dce8'}" stroke-width="1"/></svg>`;
 
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-KIDS.forEach(([c,n],i)=>{$('h'+(i+1)).textContent=n;$('r'+(i+1)).textContent=n});
+$('thead').insertAdjacentHTML('beforeend',KIDS.map(([c,n,,,v])=>`<th class="k" style="${v}">${esc(n)}</th>`).join(''));
+$('rhead').innerHTML='<span></span>'+KIDS.map(([c,n,,,v])=>`<span>${esc(n)}</span>`).join('');
+document.documentElement.style.setProperty('--n',KIDS.length);
+if(KIDS.length>2)document.documentElement.classList.add('many');
 const pad=n=>String(n).padStart(2,'0');
 const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const monday=d=>{const m=new Date(d.getFullYear(),d.getMonth(),d.getDate());m.setDate(m.getDate()-(m.getDay()+6)%7);return m};
@@ -273,22 +287,22 @@ const has=k=>ticks.has(W()+'|'+k);
 function render(){
   const end=new Date(mon);end.setDate(end.getDate()+6);const isThis=W()===dkey(thisMon);
   $('wk').textContent=mon.getDate()+' '+MON[mon.getMonth()]+' – '+end.getDate()+' '+MON[end.getMonth()]+' '+end.getFullYear();
-  $('kids').innerHTML=KIDS.map(([c,n])=>{
+  $('kids').innerHTML=KIDS.map(([c,n,ph,fb,v])=>{
     let s=0,r=0;for(let d=0;d<5;d++)if(has('s|'+d+'-'+c))s++;
     for(let d=0;d<7;d++)for(let i=0;i<4;i++)if(has('r|'+d+'-'+i+'-'+c))r++;
     const pct=Math.round((s/5+r/28)*50),st=Math.round(pct/20);
-    return `<div class="kid ${c}">${FACE[c]}<div><h3>${esc(n)}</h3>
+    return `<div class="kid" style="${v}"><img class="ava" src="${esc(ph)}" data-fb="${esc(fb)}" alt="" width="84" height="84"><div><h3>${esc(n)}</h3>
     <div class="stars" role="img" aria-label="${st} daripada 5 bintang">${[0,1,2,3,4].map(i=>STAR(i<st)).join('')}</div>
     <div class="meter"><i style="width:${pct}%"></i></div>
     <small><span>Belajar ${s}/5</span><span>Rutin malam ${r}/28</span><b>${pct}%</b></small></div></div>`}).join('');
   const td=isThis?todayIdx:-1;
   $('study').innerHTML=PLAN.map((p,d)=>`<tr class="${d===td?'today':''}"><td><span class="day" style="background:${DCOL[d]}">${DAYS[d]}</span></td>
     <td>${esc(p[0])}<span class="time">45 minit</span></td><td>${esc(p[1])}<span class="time">45 minit</span></td>
-    ${KIDS.map(([c,n])=>`<td><button class="tick ${c}" data-k="s|${d}-${c}" aria-pressed="${has('s|'+d+'-'+c)}" aria-label="${esc(n)} ${DAYS[d]}"></button></td>`).join('')}</tr>`).join('');
+    ${KIDS.map(([c,n,,,v])=>`<td><button class="tick" style="${v}" data-k="s|${d}-${c}" aria-pressed="${has('s|'+d+'-'+c)}" aria-label="${esc(n)} ${DAYS[d]}"></button></td>`).join('')}</tr>`).join('');
   $('dtabs').innerHTML=DAYS.map((n,d)=>`<button class="dtab" role="tab" data-d="${d}" aria-selected="${d===rday}">${n}${d===td?' ★':''}</button>`).join('');
   const sel=$('dtabs').querySelector('[aria-selected=true]');if(sel)$('dtabs').scrollLeft=sel.offsetLeft-$('dtabs').offsetLeft-20;
   $('routine').innerHTML=ROUT.map(([a,b],i)=>`<div class="ritem"><p>${a}<span>${b}</span></p>
-    ${KIDS.map(([c,n])=>{const k='r|'+rday+'-'+i+'-'+c;return `<button class="tick ${c}" data-k="${k}" aria-pressed="${has(k)}" aria-label="${esc(n)}: ${a}, ${DAYS[rday]}"></button>`}).join('')}</div>`).join('');
+    ${KIDS.map(([c,n,,,v])=>{const k='r|'+rday+'-'+i+'-'+c;return `<button class="tick" style="${v}" data-k="${k}" aria-pressed="${has(k)}" aria-label="${esc(n)}: ${a}, ${DAYS[rday]}"></button>`}).join('')}</div>`).join('');
 }
 $('goals').innerHTML=GOALS.map(([n,c,t])=>`<div class="goal"><span class="pill" style="background:${c}">${n}</span><span>${t}</span></div>`).join('');
 
@@ -301,6 +315,7 @@ function confetti(x){
     document.body.appendChild(p);setTimeout(()=>p.remove(),2200)}
 }
 
+document.addEventListener('error',e=>{const i=e.target;if(i.classList&&i.classList.contains('ava')&&i.dataset.fb&&!i.src.endsWith(i.dataset.fb))i.src=i.dataset.fb},true);
 document.addEventListener('click',e=>{
   const t=e.target.closest('.tick');
   if(t){const k=W()+'|'+t.dataset.k,x=e.clientX;if(remote&&!pin)askPin(()=>toggle(k,x));else toggle(k,x);return}
