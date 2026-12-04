@@ -306,7 +306,7 @@ async function pull(){
   if(!remote)return;
   pullKids();
   try{const r=await fetch(API+'?select=k&family=eq.'+fam,{headers:HDR});if(!r.ok)throw r.status;
-    const rows=await r.json();ticks=new Set(rows.map(x=>x.k));saveLocal();render();status('Disegerakkan ✓ semua peranti melihat tanda yang sama')}
+    const rows=await r.json();ticks=new Set(rows.map(x=>x.k));saveLocal();render();status('Dikemas kini ✓ semua peranti melihat tanda yang sama')}
   catch(e){status('Tiada sambungan — tanda disimpan dalam peranti ini dahulu.')}
 }
 const RPC=remote?CFG.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/rpc/':'';

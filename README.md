@@ -235,7 +235,7 @@ The publishable key is meant to be public, so it's safe to put in your page.
 
 **How to check it worked:** scroll to the **very bottom** of the app and read the small line there:
 
-- ✅ **"Disegerakkan ✓ semua peranti melihat tanda yang sama"**: it's working. Ticks are now shared on every phone.
+- ✅ **"Dikemas kini ✓ semua peranti melihat tanda yang sama"**: it's working. Ticks are now shared on every phone.
 - ❌ **"Tiada sambungan…"**: see the problems section below.
 
 **How to check the PIN works:**
